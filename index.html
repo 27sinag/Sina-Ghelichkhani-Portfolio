@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sina Ghelichkhani — Engineering Maker Portfolio</title>
+<meta name="description" content="Engineering maker portfolio of Sina Ghelichkhani: robotics and controls, FRC competition mechanisms, vehicles, CNC and CAD fabrication, and custom electronics — designed, machined, welded, wired and programmed.">
+<meta name="author" content="Sina Ghelichkhani">
+<meta name="theme-color" content="#070a1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sina Ghelichkhani — Engineering Maker Portfolio">
+<meta property="og:description" content="Robotics and controls, FRC mechanisms, vehicles, CNC fabrication and custom electronics — built end to end.">
+<meta property="og:image" content="media/electric-scooter/card1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23070a1c'/><text x='50' y='69' font-family='Inter,sans-serif' font-size='56' font-weight='800' fill='%23818cf8' text-anchor='middle'>S</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#work">Skip to projects</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">SG</span>
+    <span class="brand-text">Sina Ghelichkhani</span>
+  </a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-link" href="#work">Work</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#contact">Contact</a>
+    <div class="index-menu">
+      <button class="nav-btn" id="index-btn" aria-expanded="false" aria-controls="index-panel">
+        All projects
+        <svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <div class="index-panel" id="index-panel" role="menu" hidden></div>
+    </div>
+  </nav>
+
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav-mobile" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav" id="site-nav-mobile" hidden></div>
+
+<main>
+  <section class="hero">
+    <p class="hero-eyebrow">Mechanical engineering · Robotics · Fabrication</p>
+    <h1>Hi, I'm <span class="grad">Sina Ghelichkhani</span> — this is my engineering maker portfolio.</h1>
+    <p class="hero-lede">
+      I design, machine, weld, wire and program the things on this page. Most of them started as a sketch
+      and a problem, and ended as hardware that had to actually work — competition robots that score under a
+      match clock, vehicles that carry a rider, and control loops that fall over the moment the maths is wrong.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">Browse the work</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <dl class="hero-stats" id="hero-stats"></dl>
+  </section>
+
+  <section id="work" class="work">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <p>Click any project to open its full gallery — photos, CAD and video, in build order.</p>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Filter projects by discipline" id="filters"></div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing in this category yet.</p>
+  </section>
+
+  <section id="about" class="about">
+    <div class="section-head">
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-bio">
+        <p>
+          I build mechanical systems end to end. That usually means CAD first, then CAM and time on the mill or
+          router, then welding, wiring and whatever firmware the thing needs to come alive. I spent thousands of
+          hours on FIRST Robotics teams <strong>4253</strong> and <strong>8503</strong> leading mechanical design
+          and fabrication, competing at regionals and the FRC World Championships, and I work on drone propulsion
+          characterisation at the <strong>ATMOS Lab at UC Santa Cruz</strong>.
+        </p>
+        <p>
+          The projects below are the ones I learned the most from. Several are still in progress — I'd rather show
+          a mechanism mid-iteration than only the polished ones.
+        </p>
+      </div>
+      <div class="skills">
+        <div class="skill">
+          <h3>Design &amp; CAD</h3>
+          <p>Fusion 360, SolidWorks, Onshape · GD&amp;T · mechanism and linkage design · design for manufacture</p>
+        </div>
+        <div class="skill">
+          <h3>Fabrication</h3>
+          <p>CNC milling &amp; routing · CAM and toolpathing · TIG welding · waterjet · lathe · FDM and resin printing</p>
+        </div>
+        <div class="skill">
+          <h3>Controls &amp; Software</h3>
+          <p>Python, C++, Java · closed-loop control · OpenCV · Nvidia Isaac Sim / Isaac Lab · reinforcement learning</p>
+        </div>
+        <div class="skill">
+          <h3>Electronics</h3>
+          <p>Motor drives &amp; BLDC · sensors and encoders · soldering and harness work · power systems · data logging</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let's build something</h2>
+    <p>Open to internships, research and anything that needs to be designed and then actually made.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:27sinag@gmail.com">27sinag@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> Sina Ghelichkhani</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<!-- Project gallery -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-bar">
+    <div class="lb-heading">
+      <h2 id="lb-title"></h2>
+      <p id="lb-sub"></p>
+    </div>
+    <div class="lb-tools">
+      <span class="lb-counter"><b id="lb-current">1</b> / <span id="lb-total">1</span></span>
+      <button class="lb-close" id="lb-close" aria-label="Close gallery (Esc)">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="lb-body">
+    <button class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lb-stage" id="lb-stage"></div>
+    <button class="lb-arrow lb-next" id="lb-next" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="lb-foot">
+    <p class="lb-desc" id="lb-desc"></p>
+    <div class="lb-strip" id="lb-strip" role="tablist" aria-label="Gallery thumbnails"></div>
+  </div>
+</div>
+
+<noscript>
+  <p style="padding:40px;text-align:center">This portfolio needs JavaScript to show the project galleries.</p>
+</noscript>
+
+<script src="data/projects.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

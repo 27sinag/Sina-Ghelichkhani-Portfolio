@@ -1,0 +1,15 @@
+.DS_Store
+**/.DS_Store
+
+# Original camera files. 346 MB of HEIC/PNG/HEVC masters — the site serves the
+# optimised copies in media/ instead. Keep this folder locally; it is the input
+# to build/build.py.
+ImagesFinal/
+
+# Unsorted camera roll dump, superseded by ImagesFinal/
+images/
+
+# Pre-facelift site, kept locally for reference
+legacy/
+
+build/manifest.txt
