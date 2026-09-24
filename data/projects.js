@@ -99,187 +99,6 @@ window.PROJECTS = [
   ]
  },
  {
-  "slug": "inverted-pendulum",
-  "title": "Inverted Pendulum",
-  "subtitle": "",
-  "tagline": "Belt-driven cart-pole that swings up and balances",
-  "cat": "robotics",
-  "status": "",
-  "tags": [
-   "Control systems",
-   "Closed-loop feedback",
-   "Linear rail",
-   "Encoders"
-  ],
-  "specs": [
-   [
-    "Type",
-    "Linear cart-pole"
-   ],
-   [
-    "Actuation",
-    "Belt-driven carriage"
-   ],
-   [
-    "Loop",
-    "Angle + position feedback"
-   ]
-  ],
-  "body": "A linear inverted pendulum built on a belt-driven rail. The controller reads pendulum angle and carriage position and commands the drive motor to swing the pendulum up and then hold it balanced upright \u2014 a classic unstable-plant problem that only stays solved while the loop keeps running.",
-  "card": [
-   "media/inverted-pendulum/card.jpg"
-  ],
-  "slots": [
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/inverted-pendulum/01.mp4",
-      "poster": "media/inverted-pendulum/01.jpg",
-      "strip": "media/inverted-pendulum/01-s.jpg",
-      "w": 356,
-      "h": 634
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/inverted-pendulum/02.mp4",
-      "poster": "media/inverted-pendulum/02.jpg",
-      "strip": "media/inverted-pendulum/02-s.jpg",
-      "w": 356,
-      "h": 634
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/inverted-pendulum/03.mp4",
-      "poster": "media/inverted-pendulum/03.jpg",
-      "strip": "media/inverted-pendulum/03-s.jpg",
-      "w": 899,
-      "h": 1600
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/inverted-pendulum/04.mp4",
-      "poster": "media/inverted-pendulum/04.jpg",
-      "strip": "media/inverted-pendulum/04-s.jpg",
-      "w": 1600,
-      "h": 899
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/inverted-pendulum/05.jpg",
-      "strip": "media/inverted-pendulum/05-s.jpg",
-      "w": 1800,
-      "h": 1350
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "drone-thrust-stand",
-  "title": "Drone Thrust Stand & Wind Estimation",
-  "subtitle": "ATMOS Lab, UC Santa Cruz",
-  "tagline": "Instrumented propulsion test rig running inside a fan array",
-  "cat": "robotics",
-  "status": "",
-  "tags": [
-   "Load cells",
-   "Data acquisition",
-   "Wind tunnel",
-   "Research"
-  ],
-  "specs": [
-   [
-    "Lab",
-    "ATMOS Lab, UCSC"
-   ],
-   [
-    "Measures",
-    "Thrust \u00b7 torque \u00b7 current"
-   ],
-   [
-    "Environment",
-    "Fan-array airflow"
-   ]
-  ],
-  "body": "A propulsion test stand built for the ATMOS Lab at UC Santa Cruz. A drone motor and propeller are mounted on an instrumented stand in front of a fan array so thrust, torque and electrical draw can be logged across wind speeds and incidence angles. The resulting data supports wind-estimation work, where the aircraft infers the wind field it is flying through from its own propulsion response.",
-  "card": [
-   "media/drone-thrust-stand/card.jpg"
-  ],
-  "slots": [
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/drone-thrust-stand/01.jpg",
-      "strip": "media/drone-thrust-stand/01-s.jpg",
-      "w": 830,
-      "h": 1800
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/drone-thrust-stand/02.mp4",
-      "poster": "media/drone-thrust-stand/02.jpg",
-      "strip": "media/drone-thrust-stand/02-s.jpg",
-      "w": 899,
-      "h": 1600
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/drone-thrust-stand/03.jpg",
-      "strip": "media/drone-thrust-stand/03-s.jpg",
-      "w": 1350,
-      "h": 1800
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/drone-thrust-stand/04.jpg",
-      "strip": "media/drone-thrust-stand/04-s.jpg",
-      "w": 1800,
-      "h": 1350
-     }
-    ]
-   }
-  ]
- },
- {
   "slug": "autonomous-drone",
   "title": "Autonomous Drone",
   "subtitle": "",
@@ -510,90 +329,6 @@ window.PROJECTS = [
       "strip": "media/robot-arm/10-s.jpg",
       "w": 1800,
       "h": 1350
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "ball-balancing-robot",
-  "title": "Ball Balancing Robot",
-  "subtitle": "",
-  "tagline": "Stewart-style platform closing the loop with OpenCV",
-  "cat": "robotics",
-  "status": "",
-  "tags": [
-   "OpenCV",
-   "Computer vision",
-   "3 servos",
-   "Closed-loop control"
-  ],
-  "specs": [
-   [
-    "Sensing",
-    "Colour-blob tracking"
-   ],
-   [
-    "Actuation",
-    "3 servo platform"
-   ],
-   [
-    "Stack",
-    "Python + OpenCV"
-   ]
-  ],
-  "body": "A ball balancing platform that uses OpenCV to locate the ball \u2014 colour recognition gives the centroid each frame \u2014 and drives three servos to tilt the plate and keep the ball where it belongs.",
-  "card": [
-   "media/ball-balancing-robot/card.jpg"
-  ],
-  "slots": [
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/ball-balancing-robot/01.jpg",
-      "strip": "media/ball-balancing-robot/01-s.jpg",
-      "w": 830,
-      "h": 1800
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/ball-balancing-robot/02.mp4",
-      "poster": "media/ball-balancing-robot/02.jpg",
-      "strip": "media/ball-balancing-robot/02-s.jpg",
-      "w": 899,
-      "h": 1600
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/ball-balancing-robot/03.jpg",
-      "strip": "media/ball-balancing-robot/03-s.jpg",
-      "w": 1384,
-      "h": 1256
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/ball-balancing-robot/04.mp4",
-      "poster": "media/ball-balancing-robot/04.jpg",
-      "strip": "media/ball-balancing-robot/04-s.jpg",
-      "w": 899,
-      "h": 1600
      }
     ]
    }
@@ -969,6 +704,219 @@ window.PROJECTS = [
   ]
  },
  {
+  "slug": "drone-thrust-stand",
+  "title": "Drone Thrust Stand & Wind Estimation",
+  "subtitle": "ATMOS Lab, UC Santa Cruz",
+  "tagline": "Instrumented propulsion test rig running inside a fan array",
+  "cat": "robotics",
+  "status": "",
+  "tags": [
+   "Load cells",
+   "Data acquisition",
+   "Wind tunnel",
+   "Research"
+  ],
+  "specs": [
+   [
+    "Lab",
+    "ATMOS Lab, UCSC"
+   ],
+   [
+    "Measures",
+    "Thrust \u00b7 torque \u00b7 current"
+   ],
+   [
+    "Environment",
+    "Fan-array airflow"
+   ]
+  ],
+  "body": "A propulsion test stand built for the ATMOS Lab at UC Santa Cruz. A drone motor and propeller are mounted on an instrumented stand in front of a fan array so thrust, torque and electrical draw can be logged across wind speeds and incidence angles. The resulting data supports wind-estimation work, where the aircraft infers the wind field it is flying through from its own propulsion response.",
+  "card": [
+   "media/drone-thrust-stand/card.jpg"
+  ],
+  "slots": [
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/drone-thrust-stand/01.jpg",
+      "strip": "media/drone-thrust-stand/01-s.jpg",
+      "w": 830,
+      "h": 1800
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/drone-thrust-stand/02.mp4",
+      "poster": "media/drone-thrust-stand/02.jpg",
+      "strip": "media/drone-thrust-stand/02-s.jpg",
+      "w": 899,
+      "h": 1600
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/drone-thrust-stand/03.jpg",
+      "strip": "media/drone-thrust-stand/03-s.jpg",
+      "w": 1350,
+      "h": 1800
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/drone-thrust-stand/04.jpg",
+      "strip": "media/drone-thrust-stand/04-s.jpg",
+      "w": 1800,
+      "h": 1350
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dune-buggy",
+  "title": "Dune Buggy",
+  "subtitle": "",
+  "tagline": "Tube-frame buggy chassis",
+  "cat": "vehicles",
+  "status": "In progress",
+  "tags": [
+   "Tube frame",
+   "Welding",
+   "Chassis design"
+  ],
+  "specs": [],
+  "body": "A tube-frame dune buggy \u2014 a welded space frame with a mounted seat, built up from raw tube in the shop. Still in progress: the chassis is together and the drivetrain and bodywork are the next jobs.",
+  "card": [
+   "media/dune-buggy/card.jpg"
+  ],
+  "slots": [
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/dune-buggy/01.jpg",
+      "strip": "media/dune-buggy/01-s.jpg",
+      "w": 1800,
+      "h": 1350
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "inverted-pendulum",
+  "title": "Inverted Pendulum",
+  "subtitle": "",
+  "tagline": "Belt-driven cart-pole that swings up and balances",
+  "cat": "robotics",
+  "status": "",
+  "tags": [
+   "Control systems",
+   "Closed-loop feedback",
+   "Linear rail",
+   "Encoders"
+  ],
+  "specs": [
+   [
+    "Type",
+    "Linear cart-pole"
+   ],
+   [
+    "Actuation",
+    "Belt-driven carriage"
+   ],
+   [
+    "Loop",
+    "Angle + position feedback"
+   ]
+  ],
+  "body": "A linear inverted pendulum built on a belt-driven rail. The controller reads pendulum angle and carriage position and commands the drive motor to swing the pendulum up and then hold it balanced upright \u2014 a classic unstable-plant problem that only stays solved while the loop keeps running.",
+  "card": [
+   "media/inverted-pendulum/card.jpg"
+  ],
+  "slots": [
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/inverted-pendulum/01.mp4",
+      "poster": "media/inverted-pendulum/01.jpg",
+      "strip": "media/inverted-pendulum/01-s.jpg",
+      "w": 356,
+      "h": 634
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/inverted-pendulum/02.mp4",
+      "poster": "media/inverted-pendulum/02.jpg",
+      "strip": "media/inverted-pendulum/02-s.jpg",
+      "w": 356,
+      "h": 634
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/inverted-pendulum/03.mp4",
+      "poster": "media/inverted-pendulum/03.jpg",
+      "strip": "media/inverted-pendulum/03-s.jpg",
+      "w": 899,
+      "h": 1600
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/inverted-pendulum/04.mp4",
+      "poster": "media/inverted-pendulum/04.jpg",
+      "strip": "media/inverted-pendulum/04-s.jpg",
+      "w": 1600,
+      "h": 899
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/inverted-pendulum/05.jpg",
+      "strip": "media/inverted-pendulum/05-s.jpg",
+      "w": 1800,
+      "h": 1350
+     }
+    ]
+   }
+  ]
+ },
+ {
   "slug": "crazy-kart",
   "title": "Crazy Kart",
   "subtitle": "",
@@ -1070,21 +1018,76 @@ window.PROJECTS = [
   ]
  },
  {
-  "slug": "dune-buggy",
-  "title": "Dune Buggy",
+  "slug": "keyboard",
+  "title": "Custom Mechanical Keyboard",
   "subtitle": "",
-  "tagline": "Tube-frame buggy chassis",
-  "cat": "vehicles",
+  "tagline": "The project that started all of this",
+  "cat": "computing",
   "status": "",
   "tags": [
-   "Tube frame",
-   "Welding",
-   "Chassis design"
+   "PCB wiring",
+   "Soldering",
+   "Firmware",
+   "3D printing"
   ],
   "specs": [],
-  "body": "A tube-frame dune buggy chassis \u2014 a welded space frame with a mounted seat, built up from raw tube in the shop.",
+  "body": "My first start-to-finish project: I designed, fabricated, hand-wired and programmed a mechanical keyboard from scratch in middle school. It is the project that pulled me into engineering and programming in the first place.",
   "card": [
-   "media/dune-buggy/card.jpg"
+   "media/keyboard/card1.jpg",
+   "media/keyboard/card2.jpg"
+  ],
+  "slots": [
+   {
+    "split": true,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/keyboard/01.jpg",
+      "strip": "media/keyboard/01-s.jpg",
+      "w": 1314,
+      "h": 981
+     },
+     {
+      "kind": "image",
+      "src": "media/keyboard/02.jpg",
+      "strip": "media/keyboard/02-s.jpg",
+      "w": 1771,
+      "h": 1323
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ball-balancing-robot",
+  "title": "Ball Balancing Robot",
+  "subtitle": "",
+  "tagline": "Stewart-style platform closing the loop with OpenCV",
+  "cat": "robotics",
+  "status": "",
+  "tags": [
+   "OpenCV",
+   "Computer vision",
+   "3 servos",
+   "Closed-loop control"
+  ],
+  "specs": [
+   [
+    "Sensing",
+    "Colour-blob tracking"
+   ],
+   [
+    "Actuation",
+    "3 servo platform"
+   ],
+   [
+    "Stack",
+    "Python + OpenCV"
+   ]
+  ],
+  "body": "A ball balancing platform that uses OpenCV to locate the ball \u2014 colour recognition gives the centroid each frame \u2014 and drives three servos to tilt the plate and keep the ball where it belongs.",
+  "card": [
+   "media/ball-balancing-robot/card.jpg"
   ],
   "slots": [
    {
@@ -1092,10 +1095,94 @@ window.PROJECTS = [
     "items": [
      {
       "kind": "image",
-      "src": "media/dune-buggy/01.jpg",
-      "strip": "media/dune-buggy/01-s.jpg",
+      "src": "media/ball-balancing-robot/01.jpg",
+      "strip": "media/ball-balancing-robot/01-s.jpg",
+      "w": 830,
+      "h": 1800
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/ball-balancing-robot/02.mp4",
+      "poster": "media/ball-balancing-robot/02.jpg",
+      "strip": "media/ball-balancing-robot/02-s.jpg",
+      "w": 899,
+      "h": 1600
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/ball-balancing-robot/03.jpg",
+      "strip": "media/ball-balancing-robot/03-s.jpg",
+      "w": 1384,
+      "h": 1256
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/ball-balancing-robot/04.mp4",
+      "poster": "media/ball-balancing-robot/04.jpg",
+      "strip": "media/ball-balancing-robot/04-s.jpg",
+      "w": 899,
+      "h": 1600
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "isaac-lab",
+  "title": "Nvidia Isaac Sim / Isaac Lab",
+  "subtitle": "",
+  "tagline": "Simulation-trained robot policies",
+  "cat": "robotics",
+  "status": "",
+  "tags": [
+   "Isaac Sim",
+   "Isaac Lab",
+   "Reinforcement learning",
+   "Sim-to-real"
+  ],
+  "specs": [],
+  "body": "Work in Nvidia's Isaac Sim and Isaac Lab, building simulated environments and training robot policies in them before moving those policies onto real hardware.",
+  "card": [
+   "media/isaac-lab/card.jpg"
+  ],
+  "slots": [
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/isaac-lab/01.jpg",
+      "strip": "media/isaac-lab/01-s.jpg",
       "w": 1800,
-      "h": 1350
+      "h": 830
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "video",
+      "src": "media/isaac-lab/02.mp4",
+      "poster": "media/isaac-lab/02.jpg",
+      "strip": "media/isaac-lab/02-s.jpg",
+      "w": 1600,
+      "h": 926
      }
     ]
    }
@@ -1209,129 +1296,6 @@ window.PROJECTS = [
       "strip": "media/cnc-projects/08-s.jpg",
       "w": 1504,
       "h": 1250
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "isaac-lab",
-  "title": "Nvidia Isaac Sim / Isaac Lab",
-  "subtitle": "",
-  "tagline": "Simulation-trained robot policies",
-  "cat": "robotics",
-  "status": "",
-  "tags": [
-   "Isaac Sim",
-   "Isaac Lab",
-   "Reinforcement learning",
-   "Sim-to-real"
-  ],
-  "specs": [],
-  "body": "Work in Nvidia's Isaac Sim and Isaac Lab, building simulated environments and training robot policies in them before moving those policies onto real hardware.",
-  "card": [
-   "media/isaac-lab/card.jpg"
-  ],
-  "slots": [
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/isaac-lab/01.jpg",
-      "strip": "media/isaac-lab/01-s.jpg",
-      "w": 1800,
-      "h": 830
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "video",
-      "src": "media/isaac-lab/02.mp4",
-      "poster": "media/isaac-lab/02.jpg",
-      "strip": "media/isaac-lab/02-s.jpg",
-      "w": 1600,
-      "h": 926
-     }
-    ]
-   }
-  ]
- },
- {
-  "slug": "h-shifter",
-  "title": "H-Shifter for Driving Simulator",
-  "subtitle": "",
-  "tagline": "Mechanically detented shifter with real gate feel",
-  "cat": "fabrication",
-  "status": "",
-  "tags": [
-   "Mechanism design",
-   "Detents",
-   "Switch actuation",
-   "3D printing"
-  ],
-  "specs": [],
-  "body": "A realistic H-pattern shifter for driving simulators. Mechanical resistance and detents give the gate a real shifting feel, while switches at each gear position report the selected gear to the simulator.",
-  "card": [
-   "media/h-shifter/card1.jpg",
-   "media/h-shifter/card2.jpg"
-  ],
-  "slots": [
-   {
-    "split": true,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/h-shifter/01.jpg",
-      "strip": "media/h-shifter/01-s.jpg",
-      "w": 998,
-      "h": 1329
-     },
-     {
-      "kind": "image",
-      "src": "media/h-shifter/02.jpg",
-      "strip": "media/h-shifter/02-s.jpg",
-      "w": 1000,
-      "h": 1331
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/h-shifter/03.jpg",
-      "strip": "media/h-shifter/03-s.jpg",
-      "w": 997,
-      "h": 1328
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/h-shifter/04.jpg",
-      "strip": "media/h-shifter/04-s.jpg",
-      "w": 1322,
-      "h": 1492
-     }
-    ]
-   },
-   {
-    "split": false,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/h-shifter/05.jpg",
-      "strip": "media/h-shifter/05-s.jpg",
-      "w": 1182,
-      "h": 1586
      }
     ]
    }
@@ -1501,47 +1465,6 @@ window.PROJECTS = [
   ]
  },
  {
-  "slug": "keyboard",
-  "title": "Custom Mechanical Keyboard",
-  "subtitle": "",
-  "tagline": "The project that started all of this",
-  "cat": "computing",
-  "status": "",
-  "tags": [
-   "PCB wiring",
-   "Soldering",
-   "Firmware",
-   "3D printing"
-  ],
-  "specs": [],
-  "body": "My first start-to-finish project: I designed, fabricated, hand-wired and programmed a mechanical keyboard from scratch in middle school. It is the project that pulled me into engineering and programming in the first place.",
-  "card": [
-   "media/keyboard/card1.jpg",
-   "media/keyboard/card2.jpg"
-  ],
-  "slots": [
-   {
-    "split": true,
-    "items": [
-     {
-      "kind": "image",
-      "src": "media/keyboard/01.jpg",
-      "strip": "media/keyboard/01-s.jpg",
-      "w": 1314,
-      "h": 981
-     },
-     {
-      "kind": "image",
-      "src": "media/keyboard/02.jpg",
-      "strip": "media/keyboard/02-s.jpg",
-      "w": 1771,
-      "h": 1323
-     }
-    ]
-   }
-  ]
- },
- {
   "slug": "3d-printed-mouse",
   "title": "3D Printed Mouse",
   "subtitle": "",
@@ -1669,6 +1592,83 @@ window.PROJECTS = [
       "strip": "media/cooling-fan/02-s.jpg",
       "w": 1600,
       "h": 899
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "h-shifter",
+  "title": "H-Shifter for Driving Simulator",
+  "subtitle": "",
+  "tagline": "Mechanically detented shifter with real gate feel",
+  "cat": "fabrication",
+  "status": "",
+  "tags": [
+   "Mechanism design",
+   "Detents",
+   "Switch actuation",
+   "3D printing"
+  ],
+  "specs": [],
+  "body": "A realistic H-pattern shifter for driving simulators. Mechanical resistance and detents give the gate a real shifting feel, while switches at each gear position report the selected gear to the simulator.",
+  "card": [
+   "media/h-shifter/card1.jpg",
+   "media/h-shifter/card2.jpg"
+  ],
+  "slots": [
+   {
+    "split": true,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/h-shifter/01.jpg",
+      "strip": "media/h-shifter/01-s.jpg",
+      "w": 998,
+      "h": 1329
+     },
+     {
+      "kind": "image",
+      "src": "media/h-shifter/02.jpg",
+      "strip": "media/h-shifter/02-s.jpg",
+      "w": 1000,
+      "h": 1331
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/h-shifter/03.jpg",
+      "strip": "media/h-shifter/03-s.jpg",
+      "w": 997,
+      "h": 1328
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/h-shifter/04.jpg",
+      "strip": "media/h-shifter/04-s.jpg",
+      "w": 1322,
+      "h": 1492
+     }
+    ]
+   },
+   {
+    "split": false,
+    "items": [
+     {
+      "kind": "image",
+      "src": "media/h-shifter/05.jpg",
+      "strip": "media/h-shifter/05-s.jpg",
+      "w": 1182,
+      "h": 1586
      }
     ]
    }

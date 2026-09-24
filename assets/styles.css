@@ -116,6 +116,9 @@ a { color: inherit; }
 }
 .nav-link:hover, .nav-btn:hover { color: var(--text); background: var(--surface-2); }
 
+.nav-gh svg { opacity: 0.85; }
+.nav-gh:hover svg { opacity: 1; }
+
 .nav-btn { border: 1px solid var(--line); margin-left: 6px; }
 .nav-btn[aria-expanded="true"] { color: var(--text); background: var(--surface-2); border-color: var(--line-2); }
 .nav-btn svg { transition: transform 0.2s ease; }
@@ -344,7 +347,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
 
 /* -------------------------------------------------------------------- about */
 
-.about, .contact { padding: clamp(50px, 8vw, 96px) 0; border-top: 1px solid var(--line); scroll-margin-top: var(--header-h); }
+.about { padding: clamp(50px, 8vw, 96px) 0; border-top: 1px solid var(--line); scroll-margin-top: var(--header-h); }
 
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); }
 .about-bio p { color: var(--muted); font-size: 16.5px; }
@@ -356,10 +359,6 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
 .skill h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 .skill p { font-size: 13.5px; color: var(--faint); line-height: 1.6; }
 
-.contact { text-align: center; }
-.contact h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 700; }
-.contact p { margin-top: 12px; color: var(--muted); }
-.contact-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
 
 .site-footer {
   max-width: 1320px; margin: 0 auto;
@@ -368,8 +367,9 @@ main { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
   border-top: 1px solid var(--line);
   font-size: 13.5px; color: var(--faint);
 }
-.site-footer a { text-decoration: none; }
+.site-footer a { text-decoration: none; transition: color 0.18s ease; }
 .site-footer a:hover { color: var(--text); }
+.footer-links { display: flex; gap: 22px; align-items: center; }
 
 /* ---------------------------------------------------------------- lightbox */
 

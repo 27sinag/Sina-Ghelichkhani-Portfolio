@@ -36,36 +36,6 @@ dict(
     media=["Scooter 1.mp4", "Scooter 2.jpg", "Scooter 4.jpg"],
 ),
 dict(
-    slug="inverted-pendulum",
-    title="Inverted Pendulum",
-    tagline="Belt-driven cart-pole that swings up and balances",
-    cat="robotics",
-    tags=["Control systems", "Closed-loop feedback", "Linear rail", "Encoders"],
-    specs=[("Type", "Linear cart-pole"), ("Actuation", "Belt-driven carriage"), ("Loop", "Angle + position feedback")],
-    body="A linear inverted pendulum built on a belt-driven rail. The controller reads pendulum angle and carriage "
-         "position and commands the drive motor to swing the pendulum up and then hold it balanced upright — a classic "
-         "unstable-plant problem that only stays solved while the loop keeps running.",
-    review=True,
-    media=["IP 2.MOV", "IP 3.MOV", "IP 4.MOV", "IP 5.MOV", "IP 6.jpg"],
-    thumb=["IP 6.jpg"],
-    thumb_note="slot 1 is a video with no thumbnail file, so the next still is used on the card",
-),
-dict(
-    slug="drone-thrust-stand",
-    title="Drone Thrust Stand & Wind Estimation",
-    subtitle="ATMOS Lab, UC Santa Cruz",
-    tagline="Instrumented propulsion test rig running inside a fan array",
-    cat="robotics",
-    tags=["Load cells", "Data acquisition", "Wind tunnel", "Research"],
-    specs=[("Lab", "ATMOS Lab, UCSC"), ("Measures", "Thrust · torque · current"), ("Environment", "Fan-array airflow")],
-    body="A propulsion test stand built for the ATMOS Lab at UC Santa Cruz. A drone motor and propeller are mounted on an "
-         "instrumented stand in front of a fan array so thrust, torque and electrical draw can be logged across wind "
-         "speeds and incidence angles. The resulting data supports wind-estimation work, where the aircraft infers the "
-         "wind field it is flying through from its own propulsion response.",
-    review=True,
-    media=["ATMOS 1.png", "ATMOS 2.MOV", "ATMOS 3.jpg", "ATMOS 4.jpg"],
-),
-dict(
     slug="autonomous-drone",
     title="Autonomous Drone",
     tagline="Manual and waypoint-autonomous flight with logged telemetry",
@@ -90,17 +60,6 @@ dict(
          "before they ever touch the physical joints.",
     media=["Robot Arm 1.jpg", "Robot Arm 1.MOV", "Robot Arm 2.jpg", "Robot Arm 3.png", "Robot arm 4.MOV",
            "Robot Arm 6.jpg", "Robot Arm 7.jpg", "Robot Arm 8.MOV", "Robot Arm 9.jpg", "Robot Arm 10.jpg"],
-),
-dict(
-    slug="ball-balancing-robot",
-    title="Ball Balancing Robot",
-    tagline="Stewart-style platform closing the loop with OpenCV",
-    cat="robotics",
-    tags=["OpenCV", "Computer vision", "3 servos", "Closed-loop control"],
-    specs=[("Sensing", "Colour-blob tracking"), ("Actuation", "3 servo platform"), ("Stack", "Python + OpenCV")],
-    body="A ball balancing platform that uses OpenCV to locate the ball — colour recognition gives the centroid each "
-         "frame — and drives three servos to tilt the plate and keep the ball where it belongs.",
-    media=["Ball Balancing Robot 1.PNG", "Ball Balancing 2.MOV", "Ball Balancing Robot 3.png", "Ball Balancing.mp4"],
 ),
 dict(
     slug="turreted-shooter",
@@ -146,6 +105,46 @@ dict(
     media=["FRC 1.png", "FRC 2.png", "FRC 3.png", "FRC 4.MOV", "FRC 5.png", "FRC 6.png", "FRC 7.png", "FRC 8.png"],
 ),
 dict(
+    slug="drone-thrust-stand",
+    title="Drone Thrust Stand & Wind Estimation",
+    subtitle="ATMOS Lab, UC Santa Cruz",
+    tagline="Instrumented propulsion test rig running inside a fan array",
+    cat="robotics",
+    tags=["Load cells", "Data acquisition", "Wind tunnel", "Research"],
+    specs=[("Lab", "ATMOS Lab, UCSC"), ("Measures", "Thrust · torque · current"), ("Environment", "Fan-array airflow")],
+    body="A propulsion test stand built for the ATMOS Lab at UC Santa Cruz. A drone motor and propeller are mounted on an "
+         "instrumented stand in front of a fan array so thrust, torque and electrical draw can be logged across wind "
+         "speeds and incidence angles. The resulting data supports wind-estimation work, where the aircraft infers the "
+         "wind field it is flying through from its own propulsion response.",
+    review=True,
+    media=["ATMOS 1.png", "ATMOS 2.MOV", "ATMOS 3.jpg", "ATMOS 4.jpg"],
+),
+dict(
+    slug="dune-buggy",
+    title="Dune Buggy",
+    tagline="Tube-frame buggy chassis",
+    cat="vehicles",
+    status="In progress",
+    tags=["Tube frame", "Welding", "Chassis design"],
+    body="A tube-frame dune buggy — a welded space frame with a mounted seat, built up from raw tube in the shop. Still in progress: the chassis is together and the drivetrain and bodywork are the next jobs.",
+    review=True,
+    media=["Dune Buggy 1.jpg"],
+),
+dict(
+    slug="inverted-pendulum",
+    title="Inverted Pendulum",
+    tagline="Belt-driven cart-pole that swings up and balances",
+    cat="robotics",
+    tags=["Control systems", "Closed-loop feedback", "Linear rail", "Encoders"],
+    specs=[("Type", "Linear cart-pole"), ("Actuation", "Belt-driven carriage"), ("Loop", "Angle + position feedback")],
+    body="A linear inverted pendulum built on a belt-driven rail. The controller reads pendulum angle and carriage "
+         "position and commands the drive motor to swing the pendulum up and then hold it balanced upright — a classic "
+         "unstable-plant problem that only stays solved while the loop keeps running.",
+    review=True,
+    media=["IP 2.MOV", "IP 3.MOV", "IP 4.MOV", "IP 5.MOV", "IP 6.jpg"],
+    thumb=["IP Thumbnail.png"],
+),
+dict(
     slug="crazy-kart",
     title="Crazy Kart",
     tagline="Welded kart chassis with a full driver station",
@@ -171,25 +170,25 @@ dict(
     media=["Tank Drive Kart 1.PNG"],
 ),
 dict(
-    slug="dune-buggy",
-    title="Dune Buggy",
-    tagline="Tube-frame buggy chassis",
-    cat="vehicles",
-    tags=["Tube frame", "Welding", "Chassis design"],
-    body="A tube-frame dune buggy chassis — a welded space frame with a mounted seat, built up from raw tube in the shop.",
-    review=True,
-    media=["Dune Buggy 1.jpg"],
+    slug="keyboard",
+    title="Custom Mechanical Keyboard",
+    tagline="The project that started all of this",
+    cat="computing",
+    tags=["PCB wiring", "Soldering", "Firmware", "3D printing"],
+    body="My first start-to-finish project: I designed, fabricated, hand-wired and programmed a mechanical keyboard from "
+         "scratch in middle school. It is the project that pulled me into engineering and programming in the first place.",
+    media=[["Keyboard 0.5.png", "Keyboard 1.0.png"]],
 ),
 dict(
-    slug="cnc-projects",
-    title="CNC Projects",
-    tagline="CAD to CAM to chips, for competition and personal parts",
-    cat="fabrication",
-    tags=["Fusion 360 CAM", "Toolpathing", "Workholding", "Aluminium"],
-    body="I am fluent in CAD and in CAM — programming the machine itself — and have used CNC mills and routers to make a "
-         "wide range of parts for FRC and for personal projects, from fixture plates to finished mechanism components.",
-    media=[["CNC 0.5.png", "CNC 1.0.PNG"], "CNC 2.png", "CNC 3.png", "CNC 4.png",
-           "CNC 5.png", "CNC 6.png", "CNC 7.png"],
+    slug="ball-balancing-robot",
+    title="Ball Balancing Robot",
+    tagline="Stewart-style platform closing the loop with OpenCV",
+    cat="robotics",
+    tags=["OpenCV", "Computer vision", "3 servos", "Closed-loop control"],
+    specs=[("Sensing", "Colour-blob tracking"), ("Actuation", "3 servo platform"), ("Stack", "Python + OpenCV")],
+    body="A ball balancing platform that uses OpenCV to locate the ball — colour recognition gives the centroid each "
+         "frame — and drives three servos to tilt the plate and keep the ball where it belongs.",
+    media=["Ball Balancing Robot 1.PNG", "Ball Balancing 2.MOV", "Ball Balancing Robot 3.png", "Ball Balancing.mp4"],
 ),
 dict(
     slug="isaac-lab",
@@ -203,14 +202,15 @@ dict(
     media=["Nvidia 1.PNG", "Nvidia 2.mp4"],
 ),
 dict(
-    slug="h-shifter",
-    title="H-Shifter for Driving Simulator",
-    tagline="Mechanically detented shifter with real gate feel",
+    slug="cnc-projects",
+    title="CNC Projects",
+    tagline="CAD to CAM to chips, for competition and personal parts",
     cat="fabrication",
-    tags=["Mechanism design", "Detents", "Switch actuation", "3D printing"],
-    body="A realistic H-pattern shifter for driving simulators. Mechanical resistance and detents give the gate a real "
-         "shifting feel, while switches at each gear position report the selected gear to the simulator.",
-    media=[["Shifter 0.5.png", "Shifter 1.0.png"], "Shifter 2.png", "Shifter 3.png", "Shifter 4.png"],
+    tags=["Fusion 360 CAM", "Toolpathing", "Workholding", "Aluminium"],
+    body="I am fluent in CAD and in CAM — programming the machine itself — and have used CNC mills and routers to make a "
+         "wide range of parts for FRC and for personal projects, from fixture plates to finished mechanism components.",
+    media=[["CNC 0.5.png", "CNC 1.0.PNG"], "CNC 2.png", "CNC 3.png", "CNC 4.png",
+           "CNC 5.png", "CNC 6.png", "CNC 7.png"],
 ),
 dict(
     slug="ionic-thruster",
@@ -246,16 +246,6 @@ dict(
     media=["PC 1.jpg", "PC 2.jpg"],
 ),
 dict(
-    slug="keyboard",
-    title="Custom Mechanical Keyboard",
-    tagline="The project that started all of this",
-    cat="computing",
-    tags=["PCB wiring", "Soldering", "Firmware", "3D printing"],
-    body="My first start-to-finish project: I designed, fabricated, hand-wired and programmed a mechanical keyboard from "
-         "scratch in middle school. It is the project that pulled me into engineering and programming in the first place.",
-    media=[["Keyboard 0.5.png", "Keyboard 1.0.png"]],
-),
-dict(
     slug="3d-printed-mouse",
     title="3D Printed Mouse",
     tagline="A lightweight shell with material only where it earns its place",
@@ -286,6 +276,16 @@ dict(
     body="A PWM-controlled set of fans, speed-adjustable by potentiometer, sitting in a 3D printed chassis that aims them "
          "directly at a laptop's intake vents for fresh air and better sustained cooling.",
     media=["Fan 1.PNG", "Fan 2.mp4"],
+),
+dict(
+    slug="h-shifter",
+    title="H-Shifter for Driving Simulator",
+    tagline="Mechanically detented shifter with real gate feel",
+    cat="fabrication",
+    tags=["Mechanism design", "Detents", "Switch actuation", "3D printing"],
+    body="A realistic H-pattern shifter for driving simulators. Mechanical resistance and detents give the gate a real "
+         "shifting feel, while switches at each gear position report the selected gear to the simulator.",
+    media=[["Shifter 0.5.png", "Shifter 1.0.png"], "Shifter 2.png", "Shifter 3.png", "Shifter 4.png"],
 ),
 dict(
     slug="models",

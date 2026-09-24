@@ -188,9 +188,10 @@
 
   var menuToggle = $('#menu-toggle');
   var mobileNav  = $('#site-nav-mobile');
-  ['Work', 'About', 'Contact'].forEach(function (label) {
-    var a = el('a', null, label);
-    a.href = '#' + label.toLowerCase();
+  [['Work', '#work'], ['About', '#about'], ['GitHub', 'https://github.com/sinaghelichkhani']].forEach(function (item) {
+    var a = el('a', null, item[0]);
+    a.href = item[1];
+    if (item[1].charAt(0) !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
     a.addEventListener('click', closeMenus);
     mobileNav.appendChild(a);
   });
