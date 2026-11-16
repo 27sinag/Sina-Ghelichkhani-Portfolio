@@ -24,6 +24,7 @@ CATEGORIES = [
 P = [
 dict(
     slug="electric-scooter",
+    cad="Scooter", cad_sweep=180,
     title="Electric Scooter",
     tagline="Full-suspension scooter, designed and welded from scratch",
     cat="vehicles",
@@ -49,6 +50,7 @@ dict(
 ),
 dict(
     slug="robot-arm",
+    cad="Robot Arm", cad_sweep=360, cad_key="outer",
     title="5-DOF Robot Arm",
     tagline="3D printed arm trained in Nvidia Isaac Lab",
     cat="robotics",
@@ -63,6 +65,7 @@ dict(
 ),
 dict(
     slug="turreted-shooter",
+    cad="FRC Spindexer 2026 bot", cad_sweep=360,
     title="Turreted Shooter",
     subtitle="FRC 4253",
     tagline="Slewing turret fed by a spiral spindexer",
@@ -92,6 +95,7 @@ dict(
 ),
 dict(
     slug="cascading-elevator",
+    cad="FRC Elevator 2025 Bot", cad_sweep=180,
     title="Cascading Elevator",
     subtitle="FRC 8503",
     tagline="Multi-stage lift with a long reach from a short retracted height",

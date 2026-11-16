@@ -101,7 +101,23 @@ def transcode(src, dest):
 
 # ----------------------------------------------------------------- build ----
 os.makedirs(OUT, exist_ok=True)
-manifest, stats = [], {"img": 0, "copy": 0, "xcode": 0}
+manifest, stats = [], {"img": 0, "copy": 0, "xcode": 0, "cached": 0}
+
+# Video transcodes and CAD turntables are slow, so remember what each output was
+# built from and skip it when the source has not changed.
+CACHE_PATH = os.path.join(ROOT, "build", ".cache.json")
+try:
+    CACHE = json.load(open(CACHE_PATH))
+except Exception:
+    CACHE = {}
+NEW_CACHE = {}
+
+def stamp(paths, extra=""):
+    h = hashlib.sha1(extra.encode())
+    for q in paths:
+        st = os.stat(q)
+        h.update(f"{os.path.basename(q)}|{st.st_size}|{int(st.st_mtime)}".encode())
+    return h.hexdigest()
 
 def process(src_name, slug, idx):
     """-> media item dict"""
@@ -111,6 +127,16 @@ def process(src_name, slug, idx):
     if ext in VIDEO_EXT:
         dest = os.path.join(OUT, base + ".mp4")
         os.makedirs(os.path.dirname(dest), exist_ok=True)
+        key, sig = "video:" + base, stamp([src], "v2")
+        NEW_CACHE[key] = sig
+        if CACHE.get(key) == sig and all(os.path.exists(os.path.join(OUT, base + e))
+                                         for e in (".mp4", ".jpg", "-s.jpg")):
+            stats["cached"] += 1
+            pw, ph = Image.open(os.path.join(OUT, base + ".jpg")).size
+            manifest.append((src_name, base + ".mp4", "cached"))
+            return {"kind": "video", "src": f"media/{base}.mp4",
+                    "poster": f"media/{base}.jpg", "strip": f"media/{base}-s.jpg",
+                    "w": pw, "h": ph}
         codec = video_codec(src)
         # HEVC is undecodable in Chrome/Firefox, and a .MOV is a QuickTime container
         # rather than a real MP4 — both get re-encoded to plain H.264/AAC in MP4.
@@ -140,6 +166,109 @@ def card_image(item_src, slug, tag):
     dest = os.path.join(OUT, f"{slug}/card{tag}.jpg")
     save_jpg(cover(im, CARD_W, CARD_H), dest, 84)
     return f"media/{slug}/card{tag}.jpg"
+
+# ------------------------------------------------------------- CAD spins ----
+CAD_SRC = os.path.join(ROOT, "CAD Pictures")
+CAD_MAX = 1100          # longest edge of a processed frame
+
+def cad_order(names):
+    """macOS screenshots sort by their timestamp; anything else sorts naturally."""
+    def ts(n):
+        m = re.search(r"at (\d+)\.(\d+)\.(\d+)\s*([AP]M)?", n.replace("\u202f", " "))
+        if not m: return None
+        h, mi, sec = int(m[1]), int(m[2]), int(m[3])
+        if m[4]: h = h % 12 + (12 if m[4] == "PM" else 0)
+        return h * 3600 + mi * 60 + sec
+    if all(ts(n) is not None for n in names):
+        return sorted(names, key=ts)
+    nat = lambda n: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", n)]
+    return sorted(names, key=nat)
+
+def cad_background(rgb, mode):
+    """Boolean mask of the white Onshape backdrop.
+    'all'   - every pure-white pixel (right for open frames you can see through)
+    'outer' - only white connected to the border (right for solid white parts,
+              whose highlights would otherwise be punched out as holes)"""
+    import numpy as np
+    from PIL import ImageDraw, ImageOps
+    white = np.asarray(rgb).min(axis=2) >= 250
+    if mode != "outer":
+        return white
+    m = ImageOps.expand(Image.fromarray((white * 255).astype("uint8")), 1, 255)
+    ImageDraw.floodfill(m, (0, 0), 128)
+    return np.asarray(m)[1:-1, 1:-1] == 128
+
+def build_cad(p):
+    """Turn a folder of Onshape screenshots into a registered turntable:
+    cNN.webp = cut-out colour render, lNN.webp = blueprint line art."""
+    import numpy as np
+    from PIL import ImageFilter
+    folder = os.path.join(CAD_SRC, p["cad"])
+    if not os.path.isdir(folder):
+        print(f"  ! {p['slug']}: CAD folder not found: {p['cad']}"); return None
+    names = cad_order([f for f in os.listdir(folder)
+                       if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))])
+    if len(names) < 2: return None
+    sweep, mode = int(p.get("cad_sweep", 360)), p.get("cad_key", "all")
+    paths = [os.path.join(folder, n) for n in names]
+    rel = f"{p['slug']}/cad"
+    dest = os.path.join(OUT, rel)
+    key, sig = "cad:" + p["slug"], stamp(paths, f"v3|{sweep}|{mode}|{CAD_MAX}")
+    meta_path = os.path.join(dest, "meta.json")
+    NEW_CACHE[key] = sig
+    if CACHE.get(key) == sig and os.path.exists(meta_path):
+        stats["cached"] += 1
+        return json.load(open(meta_path))
+
+    ims = [Image.open(q).convert("RGB") for q in paths]
+    # Frames captured with the same screen region are already registered to
+    # Onshape's rotation pivot, so they are kept pixel-aligned. A stray frame of
+    # another size was zoomed or panned differently and would make the spin jump.
+    sizes = [im.size for im in ims]
+    common = max(set(sizes), key=sizes.count)
+    keep = [i for i, z in enumerate(sizes) if z == common]
+    for i in sorted(set(range(len(ims))) - set(keep)):
+        print(f"  ! {p['slug']}: skipping CAD frame '{names[i]}' - {sizes[i]} differs from the rest {common}")
+    ims = [ims[i] for i in keep]
+    bgs = [cad_background(im, mode) for im in ims]
+
+    # a full turn that ends where it began would show the same pose twice
+    if sweep >= 360 and len(ims) > 3:
+        tiny = lambda b: np.asarray(Image.fromarray((~b * 255).astype("uint8")).resize((64, 64))).astype(int)
+        d_last, d_step = np.abs(tiny(bgs[0]) - tiny(bgs[-1])).mean(), np.abs(tiny(bgs[0]) - tiny(bgs[1])).mean()
+        if d_last < d_step * 0.6:
+            ims.pop(); bgs.pop()
+
+    # one crop box for the whole set keeps the registration intact
+    any_fg = np.zeros(bgs[0].shape, bool)
+    for b in bgs: any_fg |= ~b
+    ys, xs = np.where(any_fg)
+    pad = 14
+    box = (max(xs.min() - pad, 0), max(ys.min() - pad, 0),
+           min(xs.max() + pad, common[0]), min(ys.max() + pad, common[1]))
+    scale = min(1.0, CAD_MAX / max(box[2] - box[0], box[3] - box[1]))
+    W, H = round((box[2] - box[0]) * scale), round((box[3] - box[1]) * scale)
+
+    shutil.rmtree(dest, ignore_errors=True); os.makedirs(dest)
+    for i, (im, bg) in enumerate(zip(ims, bgs)):
+        rgb = im.crop(box).resize((W, H), Image.LANCZOS)
+        alpha = Image.fromarray((~bg * 255).astype("uint8")).crop(box)
+        alpha = alpha.filter(ImageFilter.MinFilter(3)).resize((W, H), Image.LANCZOS) \
+                     .filter(ImageFilter.GaussianBlur(0.5))
+        col = rgb.convert("RGBA"); col.putalpha(alpha)
+        col.save(os.path.join(dest, f"c{i:02d}.webp"), "WEBP", quality=82, method=5)
+
+        g = np.asarray(rgb.convert("L")).astype("float32")
+        e = np.maximum(np.abs(np.diff(g, axis=1, prepend=g[:, :1])),
+                       np.abs(np.diff(g, axis=0, prepend=g[:1, :])))
+        la = Image.fromarray((np.clip((e - 12) / 46, 0, 1) * 255).astype("uint8")) \
+                  .filter(ImageFilter.GaussianBlur(0.45))
+        line = Image.new("RGBA", (W, H), (186, 198, 255, 0)); line.putalpha(la)
+        line.save(os.path.join(dest, f"l{i:02d}.webp"), "WEBP", quality=78, method=5, exact=True)
+    meta = {"dir": f"media/{rel}", "n": len(ims), "w": W, "h": H, "sweep": sweep}
+    json.dump(meta, open(meta_path, "w"))
+    stats["cad"] = stats.get("cad", 0) + 1
+    return meta
 
 out_projects = []
 for p in CFG.P:
@@ -174,8 +303,10 @@ for p in CFG.P:
         "tagline": p.get("tagline", ""), "cat": p["cat"], "status": p.get("status", ""),
         "tags": p.get("tags", []), "specs": p.get("specs", []), "body": p["body"],
         "card": card, "slots": slots,
+        "cad": build_cad(p) if p.get("cad") else None,
     })
-    print(f"  {slug:24s} {len(slots)} slots")
+    cad = out_projects[-1]["cad"]
+    print(f"  {slug:24s} {len(slots)} slots" + (f"  + {cad['n']}-frame CAD spin" if cad else ""))
 
 os.makedirs(DATA, exist_ok=True)
 with open(os.path.join(DATA, "projects.js"), "w") as fh:
@@ -184,10 +315,12 @@ with open(os.path.join(DATA, "projects.js"), "w") as fh:
     fh.write("window.PROJECTS = " + json.dumps(out_projects, indent=1) + ";\n")
 
 shutil.rmtree(os.path.join(OUT, "_tmp"), ignore_errors=True)
+json.dump(NEW_CACHE, open(CACHE_PATH, "w"), indent=1)
 with open(os.path.join(ROOT, "build", "manifest.txt"), "w") as fh:
     for a, b, c in manifest: fh.write(f"{a}\t->\tmedia/{b}\t({c})\n")
 
 size = sum(os.path.getsize(os.path.join(r, f))
            for r, _, fs in os.walk(OUT) for f in fs)
-print(f"\nimages {stats['img']}  videos copied {stats['copy']}  transcoded {stats['xcode']}")
+print(f"\nimages {stats['img']}  videos copied {stats['copy']}  transcoded {stats['xcode']}"
+      f"  CAD spins built {stats.get('cad', 0)}  reused from cache {stats['cached']}")
 print(f"media/ total: {size/1048576:.1f} MB  (source ImagesFinal/ is 346 MB)")

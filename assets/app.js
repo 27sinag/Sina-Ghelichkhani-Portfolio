@@ -94,6 +94,7 @@
       v.innerHTML = playIcon(11) + '<span>' + c.videos + (c.videos === 1 ? ' video' : ' videos') + '</span>';
       badges.appendChild(v);
     }
+    if (project.cad) badges.appendChild(el('span', 'badge badge-cad', '360° CAD'));
     media.appendChild(badges);
     media.appendChild(el('span', 'card-open', 'View gallery →'));
     card.appendChild(media);
@@ -188,7 +189,7 @@
 
   var menuToggle = $('#menu-toggle');
   var mobileNav  = $('#site-nav-mobile');
-  [['Work', '#work'], ['About', '#about'], ['GitHub', 'https://github.com/sinaghelichkhani']].forEach(function (item) {
+  [['Featured', '#featured'], ['Projects', '#work'], ['About', '#about'], ['GitHub', 'https://github.com/sinaghelichkhani']].forEach(function (item) {
     var a = el('a', null, item[0]);
     a.href = item[1];
     if (item[1].charAt(0) !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
@@ -239,7 +240,9 @@
   var lbNext    = $('#lb-next');
 
   var current = null;   // active project
+  var slots   = [];     // its gallery slots, plus a 360° CAD slot when it has one
   var slot    = 0;      // active slot index
+  var spin    = null;   // live turntable while the CAD slot is showing
   var lastFocus = null;
 
   function openGallery(slug, startAt, fromHistory) {
@@ -247,13 +250,15 @@
     if (!project || !project.slots.length) return;
 
     current   = project;
-    slot      = Math.min(Math.max(startAt || 0, 0), project.slots.length - 1);
+    slots     = project.slots.concat(project.cad && window.Turntable ? [{ spin: true }] : []);
+    if (startAt === 'cad') startAt = slots.length - 1;
+    slot      = Math.min(Math.max(startAt || 0, 0), slots.length - 1);
     lastFocus = document.activeElement;
 
     lbTitle.textContent = project.title;
     lbSub.textContent   = [project.subtitle, project.status].filter(Boolean).join(' · ');
     lbDesc.textContent  = project.body;
-    lbTotal.textContent = project.slots.length;
+    lbTotal.textContent = slots.length;
 
     buildStrip();
     lb.hidden = false;
@@ -270,6 +275,7 @@
 
   function closeGallery(fromHistory) {
     stopVideos();
+    stopSpin();
     lb.hidden = true;
     lockScroll(false);
     current = null;
@@ -291,6 +297,49 @@
       document.body.style.cssText = '';
       window.scrollTo(0, scrollY);
     }
+  }
+
+  function stopSpin() {
+    if (spin) { cancelAnimationFrame(spin.raf); window.removeEventListener('resize', spin.onResize); spin = null; }
+  }
+
+  /* interactive CAD viewer: drag to rotate, button flips blueprint / render */
+  function spinNode() {
+    var cad = current.cad;
+    var wrap = el('div', 'lb-spin');
+    wrap.style.aspectRatio = cad.w + ' / ' + cad.h;
+    var canvas = document.createElement('canvas');
+    wrap.appendChild(canvas);
+    var hint = el('span', 'lb-spin-hint', 'Drag to rotate');
+    var toggle = el('button', 'lb-spin-toggle', 'Blueprint view');
+    toggle.type = 'button';
+    wrap.appendChild(hint); wrap.appendChild(toggle);
+
+    var state = { raf: 0, target: 1, grabbed: false };
+    requestAnimationFrame(function () {
+      var tt = new window.Turntable(canvas, cad, {
+        drag: true, pad: 0.02,
+        onGrab: function () { state.grabbed = true; hint.classList.add('is-gone'); }
+      });
+      tt.load('c'); tt.load('l');
+      tt.set(0, 0, 1);
+      var last = performance.now();
+      (function loop(now) {
+        state.raf = requestAnimationFrame(loop);
+        var dt = Math.min(now - last, 60); last = now;
+        if (!state.grabbed) tt.frame += dt * 0.0045;
+        var m = tt.mix + (state.target - tt.mix) * 0.09;
+        tt.set(tt.frame, Math.abs(state.target - m) < 0.02 ? state.target : m, 1);
+      })(last);
+      state.onResize = function () { tt.resize(); };
+      window.addEventListener('resize', state.onResize);
+      toggle.addEventListener('click', function () {
+        state.target = state.target ? 0 : 1;
+        toggle.textContent = state.target ? 'Blueprint view' : 'Rendered view';
+      });
+    });
+    spin = state;
+    return wrap;
   }
 
   function stopVideos() {
@@ -323,18 +372,23 @@
 
   function render() {
     stopVideos();
+    stopSpin();
     lbStage.innerHTML = '';
 
-    var s = current.slots[slot];
+    var s = slots[slot];
     lbStage.className = 'lb-stage' + (s.split ? ' is-split' : '');
-    s.items.forEach(function (item, i) {
-      lbStage.appendChild(mediaNode(item, current.title + ' — item ' + (slot + 1) +
-        (s.split ? String.fromCharCode(97 + i) : '')));
-    });
+    if (s.spin) {
+      lbStage.appendChild(spinNode());
+    } else {
+      s.items.forEach(function (item, i) {
+        lbStage.appendChild(mediaNode(item, current.title + ' — item ' + (slot + 1) +
+          (s.split ? String.fromCharCode(97 + i) : '')));
+      });
+    }
 
     lbCurrent.textContent = slot + 1;
     lbPrev.disabled = slot === 0;
-    lbNext.disabled = slot === current.slots.length - 1;
+    lbNext.disabled = slot === slots.length - 1;
 
     Array.prototype.forEach.call(lbStrip.children, function (t, i) {
       t.setAttribute('aria-selected', String(i === slot));
@@ -352,11 +406,21 @@
 
   function buildStrip() {
     lbStrip.innerHTML = '';
-    current.slots.forEach(function (s, i) {
-      var t = el('button', 'thumb' + (s.split ? ' is-split' : ''));
+    slots.forEach(function (s, i) {
+      var t = el('button', 'thumb' + (s.split ? ' is-split' : '') + (s.spin ? ' is-spin' : ''));
       t.type = 'button';
       t.setAttribute('role', 'tab');
-      t.setAttribute('aria-label', 'Go to item ' + (i + 1));
+      t.setAttribute('aria-label', s.spin ? 'Interactive 360° CAD model' : 'Go to item ' + (i + 1));
+      if (s.spin) {
+        var cadImg = el('img');
+        cadImg.src = current.cad.dir + '/l00.webp';
+        cadImg.alt = '';
+        t.appendChild(cadImg);
+        t.appendChild(el('span', 'thumb-360', '360°'));
+        t.addEventListener('click', function () { slot = i; render(); });
+        lbStrip.appendChild(t);
+        return;
+      }
       s.items.forEach(function (item) {
         var img = el('img');
         img.src = item.strip;
@@ -364,7 +428,7 @@
         img.loading = 'lazy';
         t.appendChild(img);
       });
-      if (s.items.some(function (item) { return item.kind === 'video'; })) {
+      if (s.items && s.items.some(function (item) { return item.kind === 'video'; })) {
         var badge = el('span', 'thumb-play');
         badge.innerHTML = playIcon(20);
         t.appendChild(badge);
@@ -377,7 +441,7 @@
   function step(delta) {
     if (!current) return;
     var next = slot + delta;
-    if (next < 0 || next >= current.slots.length) return;
+    if (next < 0 || next >= slots.length) return;
     slot = next;
     render();
   }
@@ -403,7 +467,7 @@
     else if (e.key === 'ArrowLeft')  { step(-1); }
     else if (e.key === 'ArrowRight') { step(1); }
     else if (e.key === 'Home')   { slot = 0; render(); }
-    else if (e.key === 'End')    { slot = current.slots.length - 1; render(); }
+    else if (e.key === 'End')    { slot = slots.length - 1; render(); }
     else if (e.key === 'Tab')    { trapFocus(e); }
   });
 
@@ -418,7 +482,7 @@
   /* swipe, but not while the pointer is on a video's controls */
   var tx = 0, ty = 0, swiping = false;
   lb.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1 || e.target.tagName === 'VIDEO') { swiping = false; return; }
+    if (e.touches.length !== 1 || e.target.tagName === 'VIDEO' || e.target.tagName === 'CANVAS') { swiping = false; return; }
     tx = e.touches[0].clientX; ty = e.touches[0].clientY; swiping = true;
   }, { passive: true });
 
@@ -429,6 +493,8 @@
     var dy = e.changedTouches[0].clientY - ty;
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) step(dx < 0 ? 1 : -1);
   }, { passive: true });
+
+  window.Portfolio = { openGallery: openGallery };
 
   /* deep link: /#slug opens that project straight away */
   function slugFromHash() {

@@ -9,11 +9,14 @@ and `media/` are the whole deployable site.
 index.html            page shell
 assets/styles.css     design tokens + all styling
 assets/app.js         grid, filters, and the project gallery
+assets/turntable.js   canvas player for CAD frame sequences
+assets/motion.js      scroll + pointer animation (hero, showcases, reveals)
 data/projects.js      GENERATED — project data + media manifest
 media/                GENERATED — web-optimised photos, videos and posters
 build/projects.py     SOURCE OF TRUTH: titles, copy, tags, media order
 build/build.py        turns ImagesFinal/ + projects.py into media/ and data/projects.js
 ImagesFinal/          original camera files (git-ignored, keep locally)
+CAD Pictures/         raw Onshape screenshots, one folder per model (git-ignored)
 ```
 
 ## Editing content
@@ -33,6 +36,34 @@ python3 build/build.py --audit
 The audit fails loudly if a project references a file that is not on disk, if a
 file is used in two places, or if something in `ImagesFinal/` is neither used
 nor listed in `EXCLUDED`.
+
+## Adding a project, photos or a CAD turntable
+
+1. **Photos / videos** — drop them in `ImagesFinal/` using the naming rules
+   below, then list them in that project's `media=[...]` in `build/projects.py`
+   (or add a new `dict(...)` entry for a new project; its position in the list
+   is its position on the page).
+2. **CAD turntable** — make a folder in `CAD Pictures/` and fill it with Onshape
+   screenshots taken while rotating the model in steps. Then add to the project:
+
+   ```python
+   cad="My Folder Name", cad_sweep=360,   # 360 = full turn, 180 = half turn
+   ```
+
+   Any project with `cad=` automatically gets a pinned scroll showcase
+   (blueprint -> CAD -> as built), a turn in the hero, a "360 CAD" badge, and an
+   interactive spin viewer as the last slot of its gallery.
+3. Run `python3 build/build.py`. Only new or changed files are processed.
+
+Tips for CAD screenshots:
+- Capture the **same screen region** every time (Cmd+Shift+5 remembers it) and
+  do not zoom or pan between shots. Frames of a different size are skipped,
+  because they would make the model jump.
+- Keep the white Onshape background; it is what gets cut away.
+- Frames play in timestamp order, so shoot them in rotation order.
+- More frames = smoother spin. 24 for a full turn works well.
+- If a white part shows see-through holes, add `cad_key="outer"` (only the
+  white connected to the image border is removed).
 
 ## Media naming rules
 

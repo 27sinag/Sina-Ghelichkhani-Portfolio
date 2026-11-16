@@ -30,7 +30,8 @@
   </a>
 
   <nav class="site-nav" aria-label="Primary">
-    <a class="nav-link" href="#work">Work</a>
+    <a class="nav-link" href="#featured">Featured</a>
+    <a class="nav-link" href="#work">Projects</a>
     <a class="nav-link" href="#about">About</a>
     <a class="nav-link nav-gh" href="https://github.com/sinaghelichkhani" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -52,24 +53,61 @@
 
 <div class="mobile-nav" id="site-nav-mobile" hidden></div>
 
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
 <main>
-  <section class="hero">
-    <p class="hero-eyebrow">Mechanical engineering · Robotics · Fabrication</p>
-    <h1>Hi, I'm <span class="grad">Sina Ghelichkhani</span> — this is my engineering maker portfolio.</h1>
-    <p class="hero-lede">
-      I design, machine, weld, wire and program the things on this page. Most of them started as a sketch
-      and a problem, and ended as hardware that had to actually work — competition robots that score under a
-      match clock, vehicles that carry a rider, and control loops that fall over the moment the maths is wrong.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#work">Browse the work</a>
-      <a class="btn btn-ghost" href="https://github.com/sinaghelichkhani" target="_blank" rel="noopener">View on GitHub</a>
+  <section class="hero" id="hero">
+    <canvas class="hero-grid" id="hero-grid" aria-hidden="true"></canvas>
+    <div class="hero-inner container">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Mechanical engineering · Robotics · Fabrication</p>
+        <h1 id="hero-title">Hi, I'm <span class="grad">Sina Ghelichkhani</span> — this is my engineering maker portfolio.</h1>
+        <p class="hero-lede">
+          I design, machine, weld, wire and program the things on this page. Most of them started
+          as a sketch and a problem, and ended as hardware that had to actually work — competition robots
+          that score under a match clock, vehicles that carry a rider, and control loops that fall over the
+          moment the maths is wrong.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#featured">Start the tour</a>
+          <a class="btn btn-ghost" href="#work">All projects</a>
+        </div>
+        <dl class="hero-stats" id="hero-stats"></dl>
+      </div>
+
+      <div class="hero-visual" id="hero-visual" aria-hidden="true">
+        <span class="hv-corner tl"></span><span class="hv-corner tr"></span>
+        <span class="hv-corner bl"></span><span class="hv-corner br"></span>
+        <div class="hv-platter"></div>
+        <canvas id="hero-spin"></canvas>
+        <div class="hv-label">
+          <span id="hv-fig">FIG. 01</span>
+          <span id="hv-name"></span>
+          <span id="hv-angle">θ 000°</span>
+        </div>
+      </div>
     </div>
-    <dl class="hero-stats" id="hero-stats"></dl>
+    <a class="scroll-cue" href="#featured" aria-label="Scroll to featured builds"><span></span>Scroll</a>
   </section>
 
-  <section id="work" class="work">
-    <div class="section-head">
+  <section id="featured" class="featured" hidden>
+    <div class="container section-head featured-head" data-reveal>
+      <p class="kicker">Featured builds</p>
+      <h2>From blueprint to hardware.</h2>
+      <p>Keep scrolling — each build draws itself, turns into the CAD model, then into the real thing. Drag any model to spin it yourself.</p>
+    </div>
+    <div id="showcases"></div>
+  </section>
+
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee-row" data-dir="1"><span>Design · Machine · Weld · Wire · Program · Test · Iterate · </span><span>Design · Machine · Weld · Wire · Program · Test · Iterate · </span><span>Design · Machine · Weld · Wire · Program · Test · Iterate · </span></div>
+    <div class="marquee-row outline" data-dir="-1"><span>CAD · CAM · CNC · TIG · FDM · PID · OpenCV · Isaac Lab · </span><span>CAD · CAM · CNC · TIG · FDM · PID · OpenCV · Isaac Lab · </span><span>CAD · CAM · CNC · TIG · FDM · PID · OpenCV · Isaac Lab · </span></div>
+  </div>
+
+  <section id="work" class="work container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">The full index</p>
       <h2>Projects</h2>
       <p>Click any project to open its full gallery — photos, CAD and video, in build order.</p>
     </div>
@@ -80,12 +118,13 @@
     <p class="empty" id="empty" hidden>Nothing in this category yet.</p>
   </section>
 
-  <section id="about" class="about">
-    <div class="section-head">
+  <section id="about" class="about container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">Who builds this</p>
       <h2>About</h2>
     </div>
     <div class="about-grid">
-      <div class="about-bio">
+      <div class="about-bio" data-reveal>
         <p>
           I build mechanical systems end to end. That usually means CAD first, then CAM and time on the mill or
           router, then welding, wiring and whatever firmware the thing needs to come alive. I spent thousands of
@@ -99,19 +138,19 @@
         </p>
       </div>
       <div class="skills">
-        <div class="skill">
+        <div class="skill" data-reveal>
           <h3>Design &amp; CAD</h3>
           <p>Fusion 360, SolidWorks, Onshape · GD&amp;T · mechanism and linkage design · design for manufacture</p>
         </div>
-        <div class="skill">
+        <div class="skill" data-reveal>
           <h3>Fabrication</h3>
           <p>CNC milling &amp; routing · CAM and toolpathing · TIG welding · waterjet · lathe · FDM and resin printing</p>
         </div>
-        <div class="skill">
+        <div class="skill" data-reveal>
           <h3>Controls &amp; Software</h3>
           <p>Python, C++, Java · closed-loop control · OpenCV · Nvidia Isaac Sim / Isaac Lab · reinforcement learning</p>
         </div>
-        <div class="skill">
+        <div class="skill" data-reveal>
           <h3>Electronics</h3>
           <p>Motor drives &amp; BLDC · sensors and encoders · soldering and harness work · power systems · data logging</p>
         </div>
@@ -165,6 +204,8 @@
 </noscript>
 
 <script src="data/projects.js"></script>
+<script src="assets/turntable.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

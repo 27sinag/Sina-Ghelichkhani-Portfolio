@@ -96,7 +96,14 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": {
+   "dir": "media/electric-scooter/cad",
+   "n": 13,
+   "w": 831,
+   "h": 809,
+   "sweep": 180
+  }
  },
  {
   "slug": "autonomous-drone",
@@ -175,7 +182,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "robot-arm",
@@ -332,7 +340,14 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": {
+   "dir": "media/robot-arm/cad",
+   "n": 24,
+   "w": 1100,
+   "h": 603,
+   "sweep": 360
+  }
  },
  {
   "slug": "turreted-shooter",
@@ -488,7 +503,14 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": {
+   "dir": "media/turreted-shooter/cad",
+   "n": 24,
+   "w": 911,
+   "h": 485,
+   "sweep": 360
+  }
  },
  {
   "slug": "high-throughput-shooter",
@@ -570,7 +592,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "cascading-elevator",
@@ -701,7 +724,14 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": {
+   "dir": "media/cascading-elevator/cad",
+   "n": 13,
+   "w": 1007,
+   "h": 977,
+   "sweep": 180
+  }
  },
  {
   "slug": "drone-thrust-stand",
@@ -784,7 +814,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "dune-buggy",
@@ -816,7 +847,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "inverted-pendulum",
@@ -914,7 +946,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "crazy-kart",
@@ -983,7 +1016,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "tank-drive-go-kart",
@@ -1015,7 +1049,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "keyboard",
@@ -1056,7 +1091,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "ball-balancing-robot",
@@ -1140,7 +1176,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "isaac-lab",
@@ -1186,7 +1223,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "cnc-projects",
@@ -1299,7 +1337,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "ionic-thruster",
@@ -1376,7 +1415,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "polar-planimeter",
@@ -1417,7 +1457,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "3d-printed-pc",
@@ -1462,7 +1503,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "3d-printed-mouse",
@@ -1506,7 +1548,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "external-monitor",
@@ -1550,7 +1593,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "cooling-fan",
@@ -1595,7 +1639,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "h-shifter",
@@ -1672,7 +1717,8 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  },
  {
   "slug": "models",
@@ -1704,6 +1750,7 @@ window.PROJECTS = [
      }
     ]
    }
-  ]
+  ],
+  "cad": null
  }
 ];

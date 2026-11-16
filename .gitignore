@@ -13,3 +13,7 @@ images/
 legacy/
 
 build/manifest.txt
+build/.cache.json
+
+# Raw Onshape screenshots - input to the CAD turntables in media/*/cad/
+CAD Pictures/
