@@ -29,31 +29,31 @@ window.PROJECTS = [
  {
   "slug": "electric-scooter",
   "title": "Electric Scooter",
-  "subtitle": "",
+  "subtitle": "Solo \u00b7 2023\u20132024",
   "tagline": "Full-suspension scooter, designed and welded from scratch",
   "cat": "vehicles",
   "status": "",
   "tags": [
    "TIG welding",
    "Waterjet aluminium",
-   "BLDC drive",
+   "Hub motor",
    "Suspension design"
   ],
   "specs": [
    [
     "Top speed",
-    "22 mph / 35 km/h"
+    "30 km/h"
    ],
    [
-    "Motor",
-    "350 W \u00b7 24 V BLDC"
+    "Range",
+    "50 km"
    ],
    [
-    "Battery",
-    "20 Ah"
+    "System",
+    "36 V \u00b7 20 Ah \u00b7 350 W hub"
    ]
   ],
-  "body": "An electric scooter with a full suspension system that I designed, welded, assembled and wired from scratch. The chassis is built from waterjet-cut aluminium plate, TIG welded into a stressed frame. It runs a 350 W 24 V brushless motor on a 20 Ah pack, for a top speed of 35 km/h (22 mph).",
+  "body": "A full-suspension electric scooter I designed, welded, assembled and wired from scratch on a $500 budget. The chassis is waterjet-cut 6061 aluminium, TIG welded into a box, with front suspension that steers with the column. It tops out at 30 km/h, covers 50 km per charge and has run for two years without a repair.",
   "card": [
    "media/electric-scooter/card1.jpg",
    "media/electric-scooter/card2.jpg"
@@ -104,34 +104,40 @@ window.PROJECTS = [
    "h": 809,
    "sweep": 180
   },
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": true
  },
  {
-  "slug": "autonomous-drone",
-  "title": "Autonomous Drone",
-  "subtitle": "",
-  "tagline": "Manual and waypoint-autonomous flight with logged telemetry",
+  "slug": "wind-estimating-drone",
+  "title": "3D Printed Wind-Estimating Drone",
+  "subtitle": "Solo \u00b7 UC Santa Cruz \u00b7 2025",
+  "tagline": "A low-cost printed quadcopter that measures the wind from its own flight logs",
   "cat": "robotics",
   "status": "",
   "tags": [
-   "Flight controller",
-   "Autonomy",
-   "Telemetry logging",
-   "Databases"
+   "3D printed frame",
+   "ArduPilot / QGroundControl",
+   "Flight-log analysis",
+   "Research"
   ],
   "specs": [
    [
-    "Modes",
-    "Manual + autonomous"
+    "Frame",
+    "6 printed parts \u00b7 5 iterations"
    ],
    [
-    "Telemetry",
-    "Logged to database"
+    "Electronics",
+    "$600 budget"
+   ],
+   [
+    "Validated against",
+    "Anemometer + ERA5"
    ]
   ],
-  "body": "An autonomous drone that flies both manually and autonomously, using the same class of hardware as the drones used to spray pesticide over large fields. Flight data is logged and stored in a database so runs can be replayed and analysed afterwards.",
+  "body": "A 3D printed quadcopter built during my first summer at UC Santa Cruz to test whether a cheap, printable UAV can estimate wind speed and direction from its own IMU logs using the Dynamic Particle Model. Hover estimates were compared against a ground anemometer and ERA5 reanalysis data at heights from 6 ft to 35 m.",
   "card": [
-   "media/autonomous-drone/card.jpg"
+   "media/wind-estimating-drone/card.jpg"
   ],
   "slots": [
    {
@@ -139,8 +145,8 @@ window.PROJECTS = [
     "items": [
      {
       "kind": "image",
-      "src": "media/autonomous-drone/01.jpg",
-      "strip": "media/autonomous-drone/01-s.jpg",
+      "src": "media/wind-estimating-drone/01.jpg",
+      "strip": "media/wind-estimating-drone/01-s.jpg",
       "w": 1386,
       "h": 1154
      }
@@ -151,8 +157,8 @@ window.PROJECTS = [
     "items": [
      {
       "kind": "image",
-      "src": "media/autonomous-drone/02.jpg",
-      "strip": "media/autonomous-drone/02-s.jpg",
+      "src": "media/wind-estimating-drone/02.jpg",
+      "strip": "media/wind-estimating-drone/02-s.jpg",
       "w": 1076,
       "h": 1204
      }
@@ -163,8 +169,8 @@ window.PROJECTS = [
     "items": [
      {
       "kind": "image",
-      "src": "media/autonomous-drone/03.jpg",
-      "strip": "media/autonomous-drone/03-s.jpg",
+      "src": "media/wind-estimating-drone/03.jpg",
+      "strip": "media/wind-estimating-drone/03-s.jpg",
       "w": 1800,
       "h": 1281
      }
@@ -175,9 +181,9 @@ window.PROJECTS = [
     "items": [
      {
       "kind": "video",
-      "src": "media/autonomous-drone/04.mp4",
-      "poster": "media/autonomous-drone/04.jpg",
-      "strip": "media/autonomous-drone/04-s.jpg",
+      "src": "media/wind-estimating-drone/04.mp4",
+      "poster": "media/wind-estimating-drone/04.jpg",
+      "strip": "media/wind-estimating-drone/04-s.jpg",
       "w": 640,
       "h": 360
      }
@@ -185,12 +191,14 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": true
  },
  {
   "slug": "robot-arm",
   "title": "5-DOF Robot Arm",
-  "subtitle": "",
+  "subtitle": "Solo \u00b7 2025\u20132026",
   "tagline": "3D printed arm trained in Nvidia Isaac Lab",
   "cat": "robotics",
   "status": "In progress",
@@ -214,7 +222,7 @@ window.PROJECTS = [
     "3D printed + COTS"
    ]
   ],
-  "body": "A 5-DOF robot arm designed and fabricated with a 3D printer and off-the-shelf hardware. The arm is trained in Nvidia's Isaac Lab to reach target positions and carry out tasks, so policies can be learned in simulation before they ever touch the physical joints.",
+  "body": "A 5-DOF robot arm I designed and 3D printed around belt-driven joints, tapered roller bearings and a P5 crossed-roller bearing donated by Precision Motion Industries. It runs on stepper drivers and an Arduino with inverse kinematics for the first three axes, and is being trained in Nvidia's Isaac Lab.",
   "card": [
    "media/robot-arm/card.jpg"
   ],
@@ -350,36 +358,38 @@ window.PROJECTS = [
    "h": 603,
    "sweep": 360
   },
-  "hero": true
+  "hero": true,
+  "notes": [],
+  "study": true
  },
  {
   "slug": "turreted-shooter",
   "title": "Turreted Shooter",
-  "subtitle": "FRC 4253",
-  "tagline": "Slewing turret fed by a spiral spindexer",
+  "subtitle": "FRC 4253 Raid Zero \u00b7 2026",
+  "tagline": "360\u00b0 turret shooter fed by a spindexer \u2014 6 balls a second from anywhere on the field",
   "cat": "frc",
   "status": "",
   "tags": [
    "Turret",
    "Flywheel shooter",
-   "Indexer",
-   "CAD + CAM"
+   "Spindexer",
+   "CAD + CAM + CNC"
   ],
   "specs": [
    [
-    "Team",
-    "FRC 4253"
+    "Fire rate",
+    "Up to 6 balls/s"
    ],
    [
-    "Rotation",
-    "Slewing turret ring"
+    "Turret",
+    "280:11 \u00b7 360\u00b0"
    ],
    [
-    "Feed",
-    "Spiral spindexer"
+    "Shooter",
+    "6000 rpm direct drive"
    ]
   ],
-  "body": "A turret-mounted shooter for FRC 4253. A spiral spindexer collects game pieces and feeds them single-file into a flywheel and hood assembly carried on a slewing ring, so the robot can keep the shot aimed at the goal while the drivetrain moves independently underneath it.",
+  "body": "I led the design and build of the spindexer and indexer, the shooter and turret, and the robot base for FRC 4253. A 250 rpm spindexer funnels balls into a vertical indexer that feeds a direct-driven flywheel shooter on a 280:11 turret with an adjustable hood, so the robot can shoot from anywhere on the field.",
   "card": [
    "media/turreted-shooter/card.jpg"
   ],
@@ -514,7 +524,9 @@ window.PROJECTS = [
    "h": 485,
    "sweep": 360
   },
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": true
  },
  {
   "slug": "high-throughput-shooter",
@@ -598,36 +610,38 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "cascading-elevator",
   "title": "Cascading Elevator",
-  "subtitle": "FRC 8503",
-  "tagline": "Multi-stage lift with a long reach from a short retracted height",
+  "subtitle": "FRC 8503 Raid One \u00b7 2025",
+  "tagline": "Pivoting two-stage elevator \u2014 5 ft of reach in under half a second",
   "cat": "frc",
   "status": "",
   "tags": [
    "Cascade rigging",
-   "Linear motion",
-   "CAD",
+   "Constant-force spring",
+   "Pivot",
    "Mechanism design"
   ],
   "specs": [
    [
-    "Team",
-    "FRC 8503"
+    "Reach",
+    "5 ft in < 0.5 s"
    ],
    [
-    "Type",
-    "Cascading multi-stage"
+    "Pivot",
+    "90\u00b0 on custom gears"
    ],
    [
-    "Drive",
-    "Single motor, rigged stages"
+    "Matches",
+    "37 played"
    ]
   ],
-  "body": "A cascading elevator for FRC 8503. The stages are rigged so they all extend together off one motor, which buys a long vertical reach from a compact retracted package while staying inside the robot's starting volume, carrying the intake and scoring end effector up to height.",
+  "body": "I designed and built the main elevator for FRC 8503: a two-stage cascading elevator, belt-driven on the first stage and rigged with strings on the second, counterbalanced by constant-force springs, and pivoting 90\u00b0 on two large custom spur gears.",
   "card": [
    "media/cascading-elevator/card.jpg"
   ],
@@ -737,11 +751,13 @@ window.PROJECTS = [
    "h": 977,
    "sweep": 180
   },
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": true
  },
  {
   "slug": "drone-thrust-stand",
-  "title": "Drone Thrust Stand & Wind Estimation",
+  "title": "Drone Thrust Stand",
   "subtitle": "ATMOS Lab, UC Santa Cruz",
   "tagline": "Instrumented propulsion test rig running inside a fan array",
   "cat": "robotics",
@@ -766,7 +782,7 @@ window.PROJECTS = [
     "Fan-array airflow"
    ]
   ],
-  "body": "A propulsion test stand built for the ATMOS Lab at UC Santa Cruz. A drone motor and propeller are mounted on an instrumented stand in front of a fan array so thrust, torque and electrical draw can be logged across wind speeds and incidence angles. The resulting data supports wind-estimation work, where the aircraft infers the wind field it is flying through from its own propulsion response.",
+  "body": "A propulsion test stand built for the ATMOS Lab at UC Santa Cruz. A drone motor and propeller are mounted on an instrumented stand in front of a fan array so thrust, torque and electrical draw can be logged across wind speeds and incidence angles. This was my second-summer research at the ATMOS Lab, following on from the wind-estimating drone.",
   "card": [
    "media/drone-thrust-stand/card.jpg"
   ],
@@ -822,22 +838,38 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "dune-buggy",
   "title": "Dune Buggy",
-  "subtitle": "",
-  "tagline": "Tube-frame buggy chassis",
+  "subtitle": "Co-project \u00b7 2026\u2013present",
+  "tagline": "Steel-frame electric buggy on four 5 kW hub motors",
   "cat": "vehicles",
   "status": "In progress",
   "tags": [
-   "Tube frame",
-   "Welding",
-   "Chassis design"
+   "Welded steel frame",
+   "Hub motors",
+   "Hydraulic shocks",
+   "Wiring"
   ],
-  "specs": [],
-  "body": "A tube-frame dune buggy \u2014 a welded space frame with a mounted seat, built up from raw tube in the shop. Still in progress: the chassis is together and the drivetrain and bodywork are the next jobs.",
+  "specs": [
+   [
+    "Drive",
+    "4 \u00d7 5 kW hub motors"
+   ],
+   [
+    "Suspension",
+    "1 m hydraulic shocks"
+   ],
+   [
+    "Control",
+    "Raspberry Pi"
+   ]
+  ],
+  "body": "A full redesign of an older aluminium buggy, co-designed with another student and rebuilt in welded steel with a waterjet-cut belly pan. Four 5 kW hub motors each have their own battery; I planned the wiring and electrical system, which a Raspberry Pi will control. Still in progress \u2014 Ackermann steering is next.",
   "card": [
    "media/dune-buggy/card.jpg"
   ],
@@ -856,36 +888,38 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": true
  },
  {
   "slug": "inverted-pendulum",
   "title": "Inverted Pendulum",
   "subtitle": "",
-  "tagline": "Belt-driven cart-pole that swings up and balances",
+  "tagline": "Belt-driven pendulum with an absolute encoder and PID-tuned stepper",
   "cat": "robotics",
-  "status": "",
+  "status": "In progress",
   "tags": [
    "Control systems",
-   "Closed-loop feedback",
-   "Linear rail",
-   "Encoders"
+   "PID",
+   "Absolute encoder",
+   "ESP32"
   ],
   "specs": [
    [
-    "Type",
-    "Linear cart-pole"
+    "Sensing",
+    "Absolute through-bore encoder"
    ],
    [
     "Actuation",
-    "Belt-driven carriage"
+    "Belt-driven stepper"
    ],
    [
-    "Loop",
-    "Angle + position feedback"
+    "Controller",
+    "ESP32 + PID"
    ]
   ],
-  "body": "A linear inverted pendulum built on a belt-driven rail. The controller reads pendulum angle and carriage position and commands the drive motor to swing the pendulum up and then hold it balanced upright \u2014 a classic unstable-plant problem that only stays solved while the loop keeps running.",
+  "body": "A belt-driven inverted pendulum. An absolute encoder on the pivot reads the rod angle into an ESP32, and a PID-tuned stepper drives the belt. Stacked washers on the rod raise its moment of inertia so it falls more slowly and gives the loop more time to react.",
   "card": [
    "media/inverted-pendulum/card.jpg"
   ],
@@ -956,22 +990,38 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [
+   [
+    "How it works",
+    "The added mass at the tip raises the rod's moment of inertia and moves its centre of gravity away from the pivot, so it tips over more slowly and the controller has more time to react."
+   ],
+   [
+    "What went wrong",
+    "The setup can swing the pendulum round in full circles, but holding it upright needs more torque and speed than the stepper can deliver to correct small errors in time."
+   ],
+   [
+    "Next",
+    "Rebuild it larger with a faster, stronger motor so the loop can react in time."
+   ]
+  ],
+  "study": false
  },
  {
   "slug": "crazy-kart",
   "title": "Crazy Kart",
-  "subtitle": "",
-  "tagline": "Welded kart chassis with a full driver station",
+  "subtitle": "Group project \u00b7 2025\u20132026",
+  "tagline": "Hub-motor kart with a drift bar that lifts the rear onto caster wheels",
   "cat": "vehicles",
   "status": "",
   "tags": [
-   "Welded frame",
-   "Steering linkage",
-   "Driver ergonomics"
+   "Hub motor",
+   "Drift bar",
+   "Steering column",
+   "Wiring"
   ],
   "specs": [],
-  "body": "A driveable kart built on a welded frame with a racing seat, steering column and pedal box. Everything from the chassis geometry to the driver position was laid out, fabricated and assembled in the shop.",
+  "body": "A go-kart I designed and built with a group, driven by a 350 W hub motor with a steering column. A drift bar lifts the rear axle onto free-spinning shopping-cart wheels so the kart slides like it is drifting. I wired the entire kart, using similar components to my scooter.",
   "card": [
    "media/crazy-kart/card.jpg"
   ],
@@ -1027,12 +1077,23 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [
+   [
+    "My part",
+    "Co-designed and built the kart; wired all of the electronics \u2014 battery, motor controller and hub motor."
+   ],
+   [
+    "How it drifts",
+    "Pulling the drift bar lifts the rear axle onto free-spinning caster wheels, so the back steps out into oversteer."
+   ]
+  ],
+  "study": false
  },
  {
   "slug": "tank-drive-go-kart",
   "title": "Tank Drive Go-Kart",
-  "subtitle": "",
+  "subtitle": "Group project \u00b7 2023",
   "tagline": "Skid-steer kart driven by independent left and right sides",
   "cat": "vehicles",
   "status": "",
@@ -1042,7 +1103,7 @@ window.PROJECTS = [
    "Fabrication"
   ],
   "specs": [],
-  "body": "A go-kart steered by tank drive: the left and right sides are driven independently, so turning is a matter of differential speed rather than a steering rack. Built as a team project, from the seat panel out to the drive electronics.",
+  "body": "A go-kart I co-designed and assembled with a team: four CIM motors through custom 5:1 waterjet-cut gearboxes, a box-channel frame held together with gussets, and a wooden seat. It steers by tank drive, driving the left and right sides at different speeds, with omni wheels to cut friction in turns.",
   "card": [
    "media/tank-drive-go-kart/card.jpg"
   ],
@@ -1061,23 +1122,47 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [
+   [
+    "What went wrong",
+    "Tank drive was poor at manoeuvring, and the wooden seat fell apart after heavy use."
+   ],
+   [
+    "What I took from it",
+    "Both lessons fed into the Crazy Kart: a real steering column and a proper seat."
+   ]
+  ],
+  "study": false
  },
  {
   "slug": "keyboard",
-  "title": "Custom Mechanical Keyboard",
-  "subtitle": "",
-  "tagline": "The project that started all of this",
+  "title": "Custom Alice Keyboard",
+  "subtitle": "Solo \u00b7 2022\u20132023",
+  "tagline": "Hand-wired ergonomic keyboard \u2014 the project that started all of this",
   "cat": "computing",
   "status": "",
   "tags": [
-   "PCB wiring",
-   "Soldering",
-   "Firmware",
-   "3D printing"
+   "Hand wiring",
+   "Key matrix",
+   "QMK firmware",
+   "Laser-cut acrylic"
   ],
-  "specs": [],
-  "body": "My first start-to-finish project: I designed, fabricated, hand-wired and programmed a mechanical keyboard from scratch in middle school. It is the project that pulled me into engineering and programming in the first place.",
+  "specs": [
+   [
+    "Keys",
+    "65"
+   ],
+   [
+    "Matrix",
+    "5 \u00d7 13, COL2ROW"
+   ],
+   [
+    "Controller",
+    "Arduino Pro Micro \u00b7 QMK"
+   ]
+  ],
+  "body": "My first start-to-finish project: an Alice-layout mechanical keyboard built from stacked laser-cut acrylic, hand-wired as a diode matrix instead of using a bought PCB, and flashed with QMK firmware on an Arduino Pro Micro.",
   "card": [
    "media/keyboard/card1.jpg",
    "media/keyboard/card2.jpg"
@@ -1104,36 +1189,38 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": true
  },
  {
   "slug": "ball-balancing-robot",
   "title": "Ball Balancing Robot",
   "subtitle": "",
-  "tagline": "Stewart-style platform closing the loop with OpenCV",
+  "tagline": "3D printed parallel platform tracking a ball with OpenCV",
   "cat": "robotics",
-  "status": "",
+  "status": "In progress",
   "tags": [
    "OpenCV",
    "Computer vision",
-   "3 servos",
-   "Closed-loop control"
+   "Parallel manipulator",
+   "Raspberry Pi"
   ],
   "specs": [
    [
     "Sensing",
-    "Colour-blob tracking"
+    "Pi camera + colour tracking"
    ],
    [
     "Actuation",
-    "3 servo platform"
+    "3-servo parallel platform"
    ],
    [
     "Stack",
-    "Python + OpenCV"
+    "Raspberry Pi 4 \u00b7 Python \u00b7 OpenCV"
    ]
   ],
-  "body": "A ball balancing platform that uses OpenCV to locate the ball \u2014 colour recognition gives the centroid each frame \u2014 and drives three servos to tilt the plate and keep the ball where it belongs.",
+  "body": "A fully 3D printed parallel manipulator driven by three servos. A Raspberry Pi 4 and Pi camera look up through a polycarbonate plate and use OpenCV colour detection to find and outline an orange ping-pong ball, tracking it even as it moves closer to or further from the camera.",
   "card": [
    "media/ball-balancing-robot/card.jpg"
   ],
@@ -1190,7 +1277,22 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [
+   [
+    "How it works",
+    "Colour detection isolates the orange ball in each camera frame and draws an outline around it; its position is what the platform tilts to correct."
+   ],
+   [
+    "What went wrong",
+    "The servos I had could not react quickly enough to the ball's movement, so the platform could not compensate in time."
+   ],
+   [
+    "Next",
+    "A larger build with faster, stronger actuators \u2014 the same fix as the inverted pendulum."
+   ]
+  ],
+  "study": false
  },
  {
   "slug": "isaac-lab",
@@ -1238,7 +1340,9 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "cnc-projects",
@@ -1353,7 +1457,9 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "ionic-thruster",
@@ -1377,7 +1483,7 @@ window.PROJECTS = [
     "None"
    ]
   ],
-  "body": "A 3D printed ionic thruster. A lightweight printed frame holds the electrode pair, and a high-voltage converter (\u2248400 kV) ionises the surrounding air and accelerates the ions to produce thrust with no moving parts at all.",
+  "body": "An ionic thruster: a high-voltage converter (sold as 3.3 V to 400 kV) drives a sharp copper emitter and a flat aluminium collector. Ions stream from the emitter and drag the surrounding air with them, producing thrust with no moving parts.",
   "card": [
    "media/ionic-thruster/card.jpg"
   ],
@@ -1432,7 +1538,18 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [
+   [
+    "How it works",
+    "The sharp copper emitter concentrates the field enough to ionise air; the ions accelerate towards the dull aluminium collector and drag neutral air along, which is the thrust."
+   ],
+   [
+    "Note",
+    "It runs on ordinary air rather than the argon or xenon used by real ion thrusters."
+   ]
+  ],
+  "study": false
  },
  {
   "slug": "polar-planimeter",
@@ -1456,7 +1573,7 @@ window.PROJECTS = [
     "< 8.5%"
    ]
   ],
-  "body": "An application of Green's Theorem in physical form: tracing the boundary of a shape integrates its area mechanically. The planimeter measures the area of a traced polygon to within 8.5% error.",
+  "body": "Green's Theorem in physical form, 3D printed: tracing the boundary of a shape integrates its area mechanically. Benchmarked on shapes of known area, it measured to within 8.5% error.",
   "card": [
    "media/polar-planimeter/card.jpg"
   ],
@@ -1475,7 +1592,22 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [
+   [
+    "How it works",
+    "A roller inside turns a fine dial and a revolution counter through a worm and spur gear as the outline is traced; the total roll is proportional to the enclosed area."
+   ],
+   [
+    "Design choice",
+    "Both arms are the same length, which simplifies the Green's Theorem maths and the post-processing."
+   ],
+   [
+    "Result",
+    "Traced polygons of known area \u2014 with a circle as the benchmark \u2014 to within 8.5% error."
+   ]
+  ],
+  "study": false
  },
  {
   "slug": "3d-printed-pc",
@@ -1522,7 +1654,9 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "3d-printed-mouse",
@@ -1568,7 +1702,9 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "external-monitor",
@@ -1614,7 +1750,9 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "cooling-fan",
@@ -1661,7 +1799,9 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  },
  {
   "slug": "h-shifter",
@@ -1677,7 +1817,7 @@ window.PROJECTS = [
    "3D printing"
   ],
   "specs": [],
-  "body": "A realistic H-pattern shifter for driving simulators. Mechanical resistance and detents give the gate a real shifting feel, while switches at each gear position report the selected gear to the simulator.",
+  "body": "An 8-position H-pattern shifter (including reverse) for my driving simulator, improved from an open-source design. Springs, a bearing and detents give the gate a real shifting feel, and eight limit switches wired to an Arduino Uno register each gear as a keyboard input.",
   "card": [
    "media/h-shifter/card1.jpg",
    "media/h-shifter/card2.jpg"
@@ -1740,7 +1880,18 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [
+   [
+    "How it works",
+    "A bearing rides over printed detents \u2014 hills and valleys \u2014 to give each gear a notchy, mechanical feel; springs centre the lever in neutral."
+   ],
+   [
+    "Electronics",
+    "Eight limit switches, one per gear position, are read by an Arduino Uno and sent to the simulator as key presses."
+   ]
+  ],
+  "study": false
  },
  {
   "slug": "models",
@@ -1774,6 +1925,8 @@ window.PROJECTS = [
    }
   ],
   "cad": null,
-  "hero": false
+  "hero": false,
+  "notes": [],
+  "study": false
  }
 ];

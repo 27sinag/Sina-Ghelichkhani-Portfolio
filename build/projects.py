@@ -28,24 +28,26 @@ dict(
     title="Electric Scooter",
     tagline="Full-suspension scooter, designed and welded from scratch",
     cat="vehicles",
-    tags=["TIG welding", "Waterjet aluminium", "BLDC drive", "Suspension design"],
-    specs=[("Top speed", "22 mph / 35 km/h"), ("Motor", "350 W · 24 V BLDC"), ("Battery", "20 Ah")],
-    body="An electric scooter with a full suspension system that I designed, welded, assembled and wired from scratch. "
-         "The chassis is built from waterjet-cut aluminium plate, TIG welded into a stressed frame. It runs a 350 W 24 V "
-         "brushless motor on a 20 Ah pack, for a top speed of 35 km/h (22 mph).",
+    subtitle="Solo · 2023–2024",
+    tags=["TIG welding", "Waterjet aluminium", "Hub motor", "Suspension design"],
+    specs=[("Top speed", "30 km/h"), ("Range", "50 km"), ("System", "36 V · 20 Ah · 350 W hub")],
+    body="A full-suspension electric scooter I designed, welded, assembled and wired from scratch on a $500 budget. "
+         "The chassis is waterjet-cut 6061 aluminium, TIG welded into a box, with front suspension that steers with the "
+         "column. It tops out at 30 km/h, covers 50 km per charge and has run for two years without a repair.",
     thumb=["Scooter Thumbnail.jpg", "Scooter Thumbnail .5 .JPG"],
     media=["Scooter 1.mp4", "Scooter 2.jpg", "Scooter 4.jpg"],
 ),
 dict(
-    slug="autonomous-drone",
-    title="Autonomous Drone",
-    tagline="Manual and waypoint-autonomous flight with logged telemetry",
+    slug="wind-estimating-drone",
+    title="3D Printed Wind-Estimating Drone",
+    subtitle="Solo · UC Santa Cruz · 2025",
+    tagline="A low-cost printed quadcopter that measures the wind from its own flight logs",
     cat="robotics",
-    tags=["Flight controller", "Autonomy", "Telemetry logging", "Databases"],
-    specs=[("Modes", "Manual + autonomous"), ("Telemetry", "Logged to database")],
-    body="An autonomous drone that flies both manually and autonomously, using the same class of hardware as the drones "
-         "used to spray pesticide over large fields. Flight data is logged and stored in a database so runs can be "
-         "replayed and analysed afterwards.",
+    tags=["3D printed frame", "ArduPilot / QGroundControl", "Flight-log analysis", "Research"],
+    specs=[("Frame", "6 printed parts · 5 iterations"), ("Electronics", "$600 budget"), ("Validated against", "Anemometer + ERA5")],
+    body="A 3D printed quadcopter built during my first summer at UC Santa Cruz to test whether a cheap, printable UAV "
+         "can estimate wind speed and direction from its own IMU logs using the Dynamic Particle Model. Hover estimates "
+         "were compared against a ground anemometer and ERA5 reanalysis data at heights from 6 ft to 35 m.",
     media=["Drone 1.png", "Drone 2.png", "Drone Calculations.png", "DroneFlyingVideo.mp4"],
 ),
 dict(
@@ -58,9 +60,10 @@ dict(
     status="In progress",
     tags=["5 DOF", "Reinforcement learning", "Isaac Lab", "3D printing"],
     specs=[("Degrees of freedom", "5"), ("Training", "Nvidia Isaac Lab"), ("Build", "3D printed + COTS")],
-    body="A 5-DOF robot arm designed and fabricated with a 3D printer and off-the-shelf hardware. The arm is trained in "
-         "Nvidia's Isaac Lab to reach target positions and carry out tasks, so policies can be learned in simulation "
-         "before they ever touch the physical joints.",
+    subtitle="Solo · 2025–2026",
+    body="A 5-DOF robot arm I designed and 3D printed around belt-driven joints, tapered roller bearings and a P5 "
+         "crossed-roller bearing donated by Precision Motion Industries. It runs on stepper drivers and an Arduino with "
+         "inverse kinematics for the first three axes, and is being trained in Nvidia's Isaac Lab.",
     media=["Robot Arm 1.jpg", "Robot Arm 1.MOV", "Robot Arm 2.jpg", "Robot Arm 3.png", "Robot arm 4.MOV",
            "Robot Arm 6.jpg", "Robot Arm 7.jpg", "Robot Arm 8.MOV", "Robot Arm 9.jpg", "Robot Arm 10.jpg"],
 ),
@@ -68,15 +71,14 @@ dict(
     slug="turreted-shooter",
     cad="FRC Spindexer 2026 bot", cad_sweep=360,
     title="Turreted Shooter",
-    subtitle="FRC 4253",
-    tagline="Slewing turret fed by a spiral spindexer",
+    subtitle="FRC 4253 Raid Zero · 2026",
+    tagline="360° turret shooter fed by a spindexer — 6 balls a second from anywhere on the field",
     cat="frc",
-    tags=["Turret", "Flywheel shooter", "Indexer", "CAD + CAM"],
-    specs=[("Team", "FRC 4253"), ("Rotation", "Slewing turret ring"), ("Feed", "Spiral spindexer")],
-    body="A turret-mounted shooter for FRC 4253. A spiral spindexer collects game pieces and feeds them single-file into "
-         "a flywheel and hood assembly carried on a slewing ring, so the robot can keep the shot aimed at the goal while "
-         "the drivetrain moves independently underneath it.",
-    review=True,
+    tags=["Turret", "Flywheel shooter", "Spindexer", "CAD + CAM + CNC"],
+    specs=[("Fire rate", "Up to 6 balls/s"), ("Turret", "280:11 · 360°"), ("Shooter", "6000 rpm direct drive")],
+    body="I led the design and build of the spindexer and indexer, the shooter and turret, and the robot base for FRC 4253. "
+         "A 250 rpm spindexer funnels balls into a vertical indexer that feeds a direct-driven flywheel shooter on a "
+         "280:11 turret with an adjustable hood, so the robot can shoot from anywhere on the field.",
     media=["Spindex 1.jpg", "Spindex 1.5.JPG", "Spindex 2.MOV", "Spindex3.jpg", "Spindex3.MOV", "Spindex 4.JPG",
            "Spindex 5.jpg", "Spidex 6.jpg", "Spindex 7.jpg", "Spindex 8.jpg"],
 ),
@@ -98,20 +100,19 @@ dict(
     slug="cascading-elevator",
     cad="FRC Elevator 2025 Bot", cad_sweep=180,
     title="Cascading Elevator",
-    subtitle="FRC 8503",
-    tagline="Multi-stage lift with a long reach from a short retracted height",
+    subtitle="FRC 8503 Raid One · 2025",
+    tagline="Pivoting two-stage elevator — 5 ft of reach in under half a second",
     cat="frc",
-    tags=["Cascade rigging", "Linear motion", "CAD", "Mechanism design"],
-    specs=[("Team", "FRC 8503"), ("Type", "Cascading multi-stage"), ("Drive", "Single motor, rigged stages")],
-    body="A cascading elevator for FRC 8503. The stages are rigged so they all extend together off one motor, which buys a "
-         "long vertical reach from a compact retracted package while staying inside the robot's starting volume, carrying "
-         "the intake and scoring end effector up to height.",
-    review=True,
+    tags=["Cascade rigging", "Constant-force spring", "Pivot", "Mechanism design"],
+    specs=[("Reach", "5 ft in < 0.5 s"), ("Pivot", "90° on custom gears"), ("Matches", "37 played")],
+    body="I designed and built the main elevator for FRC 8503: a two-stage cascading elevator, belt-driven on the first "
+         "stage and rigged with strings on the second, counterbalanced by constant-force springs, and pivoting 90° on "
+         "two large custom spur gears.",
     media=["FRC 1.png", "FRC 2.png", "FRC 3.png", "FRC 4.MOV", "FRC 5.png", "FRC 6.png", "FRC 7.png", "FRC 8.png"],
 ),
 dict(
     slug="drone-thrust-stand",
-    title="Drone Thrust Stand & Wind Estimation",
+    title="Drone Thrust Stand",
     subtitle="ATMOS Lab, UC Santa Cruz",
     tagline="Instrumented propulsion test rig running inside a fan array",
     cat="robotics",
@@ -119,45 +120,58 @@ dict(
     specs=[("Lab", "ATMOS Lab, UCSC"), ("Measures", "Thrust · torque · current"), ("Environment", "Fan-array airflow")],
     body="A propulsion test stand built for the ATMOS Lab at UC Santa Cruz. A drone motor and propeller are mounted on an "
          "instrumented stand in front of a fan array so thrust, torque and electrical draw can be logged across wind "
-         "speeds and incidence angles. The resulting data supports wind-estimation work, where the aircraft infers the "
-         "wind field it is flying through from its own propulsion response.",
+         "speeds and incidence angles. This was my second-summer research at the ATMOS Lab, following on from the "
+         "wind-estimating drone.",
     review=True,
     media=["ATMOS 1.png", "ATMOS 2.MOV", "ATMOS 3.jpg", "ATMOS 4.jpg"],
 ),
 dict(
     slug="dune-buggy",
     title="Dune Buggy",
-    tagline="Tube-frame buggy chassis",
+    subtitle="Co-project · 2026–present",
+    tagline="Steel-frame electric buggy on four 5 kW hub motors",
     cat="vehicles",
     status="In progress",
-    tags=["Tube frame", "Welding", "Chassis design"],
-    body="A tube-frame dune buggy — a welded space frame with a mounted seat, built up from raw tube in the shop. Still in progress: the chassis is together and the drivetrain and bodywork are the next jobs.",
-    review=True,
+    tags=["Welded steel frame", "Hub motors", "Hydraulic shocks", "Wiring"],
+    specs=[("Drive", "4 × 5 kW hub motors"), ("Suspension", "1 m hydraulic shocks"), ("Control", "Raspberry Pi")],
+    body="A full redesign of an older aluminium buggy, co-designed with another student and rebuilt in welded steel with "
+         "a waterjet-cut belly pan. Four 5 kW hub motors each have their own battery; I planned the wiring and electrical "
+         "system, which a Raspberry Pi will control. Still in progress — Ackermann steering is next.",
     media=["Dune Buggy 1.jpg"],
 ),
 dict(
     slug="inverted-pendulum",
     title="Inverted Pendulum",
-    tagline="Belt-driven cart-pole that swings up and balances",
+    tagline="Belt-driven pendulum with an absolute encoder and PID-tuned stepper",
     cat="robotics",
-    tags=["Control systems", "Closed-loop feedback", "Linear rail", "Encoders"],
-    specs=[("Type", "Linear cart-pole"), ("Actuation", "Belt-driven carriage"), ("Loop", "Angle + position feedback")],
-    body="A linear inverted pendulum built on a belt-driven rail. The controller reads pendulum angle and carriage "
-         "position and commands the drive motor to swing the pendulum up and then hold it balanced upright — a classic "
-         "unstable-plant problem that only stays solved while the loop keeps running.",
-    review=True,
+    status="In progress",
+    tags=["Control systems", "PID", "Absolute encoder", "ESP32"],
+    specs=[("Sensing", "Absolute through-bore encoder"), ("Actuation", "Belt-driven stepper"), ("Controller", "ESP32 + PID")],
+    body="A belt-driven inverted pendulum. An absolute encoder on the pivot reads the rod angle into an ESP32, and a "
+         "PID-tuned stepper drives the belt. Stacked washers on the rod raise its moment of inertia so it falls more "
+         "slowly and gives the loop more time to react.",
+    notes=[("How it works", "The added mass at the tip raises the rod's moment of inertia and moves its centre of "
+                            "gravity away from the pivot, so it tips over more slowly and the controller has more time "
+                            "to react."),
+           ("What went wrong", "The setup can swing the pendulum round in full circles, but holding it upright needs "
+                               "more torque and speed than the stepper can deliver to correct small errors in time."),
+           ("Next", "Rebuild it larger with a faster, stronger motor so the loop can react in time.")],
     media=["IP 2.MOV", "IP 3.MOV", "IP 4.MOV", "IP 5.MOV", "IP 6.jpg"],
     thumb=["IP Thumbnail.png"],
 ),
 dict(
     slug="crazy-kart",
     title="Crazy Kart",
-    tagline="Welded kart chassis with a full driver station",
+    subtitle="Group project · 2025–2026",
+    tagline="Hub-motor kart with a drift bar that lifts the rear onto caster wheels",
     cat="vehicles",
-    tags=["Welded frame", "Steering linkage", "Driver ergonomics"],
-    body="A driveable kart built on a welded frame with a racing seat, steering column and pedal box. Everything from the "
-         "chassis geometry to the driver position was laid out, fabricated and assembled in the shop.",
-    review=True,
+    tags=["Hub motor", "Drift bar", "Steering column", "Wiring"],
+    body="A go-kart I designed and built with a group, driven by a 350 W hub motor with a steering column. A drift bar "
+         "lifts the rear axle onto free-spinning shopping-cart wheels so the kart slides like it is drifting. I wired "
+         "the entire kart, using similar components to my scooter.",
+    notes=[("My part", "Co-designed and built the kart; wired all of the electronics — battery, motor controller and hub motor."),
+           ("How it drifts", "Pulling the drift bar lifts the rear axle onto free-spinning caster wheels, so the back "
+                             "steps out into oversteer.")],
     media=["Crazy Kart 1.jpg", "Crazy Kart 1.MOV", "Crazy Kart 3.JPG", "Crazy Kart 4.jpg"],
     thumb=["Crazy Kart 4.jpg"],
     thumb_note="slot 1 is a close-up selfie; the full-kart shot reads better on the card",
@@ -168,31 +182,42 @@ dict(
     tagline="Skid-steer kart driven by independent left and right sides",
     cat="vehicles",
     tags=["Tank drive", "Skid steer", "Fabrication"],
-    body="A go-kart steered by tank drive: the left and right sides are driven independently, so turning is a matter of "
-         "differential speed rather than a steering rack. Built as a team project, from the seat panel out to the drive "
-         "electronics.",
-    review=True,
+    subtitle="Group project · 2023",
+    body="A go-kart I co-designed and assembled with a team: four CIM motors through custom 5:1 waterjet-cut gearboxes, a "
+         "box-channel frame held together with gussets, and a wooden seat. It steers by tank drive, driving the left and "
+         "right sides at different speeds, with omni wheels to cut friction in turns.",
+    notes=[("What went wrong", "Tank drive was poor at manoeuvring, and the wooden seat fell apart after heavy use."),
+           ("What I took from it", "Both lessons fed into the Crazy Kart: a real steering column and a proper seat.")],
     media=["Tank Drive Kart 1.PNG"],
 ),
 dict(
     slug="keyboard",
-    title="Custom Mechanical Keyboard",
-    tagline="The project that started all of this",
+    title="Custom Alice Keyboard",
+    subtitle="Solo · 2022–2023",
+    tagline="Hand-wired ergonomic keyboard — the project that started all of this",
     cat="computing",
-    tags=["PCB wiring", "Soldering", "Firmware", "3D printing"],
-    body="My first start-to-finish project: I designed, fabricated, hand-wired and programmed a mechanical keyboard from "
-         "scratch in middle school. It is the project that pulled me into engineering and programming in the first place.",
+    tags=["Hand wiring", "Key matrix", "QMK firmware", "Laser-cut acrylic"],
+    specs=[("Keys", "65"), ("Matrix", "5 × 13, COL2ROW"), ("Controller", "Arduino Pro Micro · QMK")],
+    body="My first start-to-finish project: an Alice-layout mechanical keyboard built from stacked laser-cut acrylic, "
+         "hand-wired as a diode matrix instead of using a bought PCB, and flashed with QMK firmware on an Arduino Pro Micro.",
     media=[["Keyboard 0.5.png", "Keyboard 1.0.png"]],
 ),
 dict(
     slug="ball-balancing-robot",
     title="Ball Balancing Robot",
-    tagline="Stewart-style platform closing the loop with OpenCV",
+    tagline="3D printed parallel platform tracking a ball with OpenCV",
     cat="robotics",
-    tags=["OpenCV", "Computer vision", "3 servos", "Closed-loop control"],
-    specs=[("Sensing", "Colour-blob tracking"), ("Actuation", "3 servo platform"), ("Stack", "Python + OpenCV")],
-    body="A ball balancing platform that uses OpenCV to locate the ball — colour recognition gives the centroid each "
-         "frame — and drives three servos to tilt the plate and keep the ball where it belongs.",
+    status="In progress",
+    tags=["OpenCV", "Computer vision", "Parallel manipulator", "Raspberry Pi"],
+    specs=[("Sensing", "Pi camera + colour tracking"), ("Actuation", "3-servo parallel platform"), ("Stack", "Raspberry Pi 4 · Python · OpenCV")],
+    body="A fully 3D printed parallel manipulator driven by three servos. A Raspberry Pi 4 and Pi camera look up through a "
+         "polycarbonate plate and use OpenCV colour detection to find and outline an orange ping-pong ball, tracking it "
+         "even as it moves closer to or further from the camera.",
+    notes=[("How it works", "Colour detection isolates the orange ball in each camera frame and draws an outline "
+                            "around it; its position is what the platform tilts to correct."),
+           ("What went wrong", "The servos I had could not react quickly enough to the ball's movement, so the platform "
+                               "could not compensate in time."),
+           ("Next", "A larger build with faster, stronger actuators — the same fix as the inverted pendulum.")],
     media=["Ball Balancing Robot 1.PNG", "Ball Balancing 2.MOV", "Ball Balancing Robot 3.png", "Ball Balancing.mp4"],
 ),
 dict(
@@ -224,8 +249,12 @@ dict(
     cat="fabrication",
     tags=["High voltage", "Electrostatics", "3D printing"],
     specs=[("Potential", "≈400 kV"), ("Moving parts", "None")],
-    body="A 3D printed ionic thruster. A lightweight printed frame holds the electrode pair, and a high-voltage converter "
-         "(≈400 kV) ionises the surrounding air and accelerates the ions to produce thrust with no moving parts at all.",
+    body="An ionic thruster: a high-voltage converter (sold as 3.3 V to 400 kV) drives a sharp copper emitter and a "
+         "flat aluminium collector. Ions stream from the emitter and drag the surrounding air with them, producing thrust "
+         "with no moving parts.",
+    notes=[("How it works", "The sharp copper emitter concentrates the field enough to ionise air; the ions accelerate "
+                            "towards the dull aluminium collector and drag neutral air along, which is the thrust."),
+           ("Note", "It runs on ordinary air rather than the argon or xenon used by real ion thrusters.")],
     media=["Ionic Thruster 1.png", "Ionic Thruster 2.png", "Ionic Thruster 3.png", "Ionic Thruster 4.jpg"],
 ),
 dict(
@@ -235,8 +264,12 @@ dict(
     cat="fabrication",
     tags=["Green's Theorem", "Mechanism design", "Metrology"],
     specs=[("Principle", "Green's Theorem"), ("Error", "< 8.5%")],
-    body="An application of Green's Theorem in physical form: tracing the boundary of a shape integrates its area "
-         "mechanically. The planimeter measures the area of a traced polygon to within 8.5% error.",
+    body="Green's Theorem in physical form, 3D printed: tracing the boundary of a shape integrates its area "
+         "mechanically. Benchmarked on shapes of known area, it measured to within 8.5% error.",
+    notes=[("How it works", "A roller inside turns a fine dial and a revolution counter through a worm and spur gear as "
+                            "the outline is traced; the total roll is proportional to the enclosed area."),
+           ("Design choice", "Both arms are the same length, which simplifies the Green's Theorem maths and the post-processing."),
+           ("Result", "Traced polygons of known area — with a circle as the benchmark — to within 8.5% error.")],
     media=["Polar Planimeter 1.png"],
 ),
 dict(
@@ -288,8 +321,13 @@ dict(
     tagline="Mechanically detented shifter with real gate feel",
     cat="fabrication",
     tags=["Mechanism design", "Detents", "Switch actuation", "3D printing"],
-    body="A realistic H-pattern shifter for driving simulators. Mechanical resistance and detents give the gate a real "
-         "shifting feel, while switches at each gear position report the selected gear to the simulator.",
+    body="An 8-position H-pattern shifter (including reverse) for my driving simulator, improved from an open-source "
+         "design. Springs, a bearing and detents give the gate a real shifting feel, and eight limit switches wired to an "
+         "Arduino Uno register each gear as a keyboard input.",
+    notes=[("How it works", "A bearing rides over printed detents — hills and valleys — to give each gear a notchy, "
+                            "mechanical feel; springs centre the lever in neutral."),
+           ("Electronics", "Eight limit switches, one per gear position, are read by an Arduino Uno and sent to the "
+                           "simulator as key presses.")],
     media=[["Shifter 0.5.png", "Shifter 1.0.png"], "Shifter 2.png", "Shifter 3.png", "Shifter 4.png"],
 ),
 dict(

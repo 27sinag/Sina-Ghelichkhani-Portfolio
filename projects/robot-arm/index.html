@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5-DOF Robot Arm — Sina Ghelichkhani</title>
+<meta name="description" content="5-DOF Robot Arm — 3D printed arm trained in Nvidia Isaac Lab. Case study from the engineering portfolio of Sina Ghelichkhani.">
+<meta name="author" content="Sina Ghelichkhani">
+<meta name="theme-color" content="#070a1c">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5-DOF Robot Arm — Sina Ghelichkhani">
+<meta property="og:description" content="3D printed arm trained in Nvidia Isaac Lab">
+<meta property="og:image" content="media/robot-arm/study/bench-setup.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=110a2623cd">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/study.css?v=49925c77f9">
+</head>
+<body class="is-study" data-slug="robot-arm">
+
+<header class="site-header" id="top">
+  <a class="brand" href="./">
+    <span class="brand-mark" aria-hidden="true">SG</span>
+    <span class="brand-text">Sina Ghelichkhani</span>
+  </a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a class="nav-link" href="#featured">Featured</a>
+    <a class="nav-link" href="#work">Projects</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link nav-gh" href="https://github.com/27sinag" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <div class="index-menu">
+      <button class="nav-btn" id="index-btn" aria-expanded="false" aria-controls="index-panel">
+        All projects
+        <svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <div class="index-panel" id="index-panel" role="menu" hidden></div>
+    </div>
+  </nav>
+
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav-mobile" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav" id="site-nav-mobile" hidden></div>
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<main class="study" id="top">
+  <section class="st-hero container">
+    <div class="st-hero-copy">
+      <a class="st-back" href="./#work">← All projects</a>
+      <p class="kicker">Case study · Solo · 2025–2026</p>
+      <h1>5-DOF Robot Arm</h1>
+      <p class="st-tagline">3D printed arm trained in Nvidia Isaac Lab</p>
+      <p class="st-role"><span>My role</span>I designed, printed, wired and programmed every part of it.</p>
+      <span class="badge badge-live">In progress</span>
+    </div>
+    <figure class="st-hero-media">
+      <span class="hv-corner tl"></span><span class="hv-corner tr"></span><span class="hv-corner bl"></span><span class="hv-corner br"></span>
+      <img src="media/robot-arm/study/bench-setup-m.jpg" srcset="media/robot-arm/study/bench-setup-m.jpg 960w, media/robot-arm/study/bench-setup.jpg 1680w" sizes="(max-width: 900px) 100vw, 50vw" width="1680" height="945" alt="5-DOF Robot Arm" fetchpriority="high">
+    </figure>
+  </section>
+
+  <div class="container">
+    <dl class="st-stats"><div data-reveal><dt>5</dt><dd>degrees of freedom</dd></div><div data-reveal><dt>$2,000+</dt><dd>of donated bearings</dd></div><div data-reveal><dt>3</dt><dd>belt-tensioned axes</dd></div><div data-reveal><dt>P5</dt><dd>crossed-roller base bearing</dd></div></dl>
+  </div>
+  <div class="st-toc-wrap"><nav class="st-toc" aria-label="On this page"><a href="projects/robot-arm/#brief">The brief</a><a href="projects/robot-arm/#decisions">Key decisions</a><a href="projects/robot-arm/#look">Look closer</a><a href="projects/robot-arm/#cad-and-parts">CAD and parts</a><a href="projects/robot-arm/#result">Result</a><a href="projects/robot-arm/#problems">What went wrong</a><a href="projects/robot-arm/#improve">What I&#x27;d do differently</a></nav></div>
+
+  <div class="container st-body">
+<section class="st-sec" id="brief"><div class="st-sec-head" data-reveal><span class="st-num">01</span><h2>The brief</h2></div><div class="st-sec-body"><p class="st-lead">Build a 3D printed robot arm to learn the design conventions of robotic arms, and get it to articulate properly.</p><aside class="st-credit"><span>Credit</span><p>The arm needed an industrial P5 crossed-roller bearing that was beyond my budget. A teacher helped me contact suppliers using images of my CAD, and Precision Motion Industries donated four bearings worth over $2,000. One of them carries the base yaw axis.</p></aside></div></section><section class="st-sec" id="decisions"><div class="st-sec-head" data-reveal><span class="st-num">02</span><h2>Key decisions</h2></div><div class="st-sec-body"><ol class="st-decs"><li class="st-dec" data-reveal><span class="st-dec-n">01</span><h3>Belt tensioners</h3><p>The first three axes are the largest and heaviest, so they get bearing-based belt tensioners to stop the teeth slipping.</p></li><li class="st-dec" data-reveal><span class="st-dec-n">02</span><h3>Cup-and-cone joints</h3><p>Designing around NSK 30206 tapered roller bearings let me use a cup-and-cone layout. Each joint is fastened from one direction and tightens itself together.</p></li></ol></div></section><section class="st-sec" id="look"><div class="st-sec-head" data-reveal><span class="st-num">03</span><h2>Look closer</h2></div><div class="st-sec-body"><p class="st-hint">Hover or tap the numbered points.</p><figure class="st-look" data-reveal><div class="st-look-media"><img src="media/robot-arm/study/bench-setup-m.jpg" srcset="media/robot-arm/study/bench-setup-m.jpg 960w, media/robot-arm/study/bench-setup.jpg 1680w" sizes="(max-width: 900px) 100vw, 60vw" width="1680" height="945" alt="Test bench" decoding="async" loading="lazy"><button class="pin" type="button" style="left:28%;top:33%" data-k="0" aria-label="X-Y-Z tool-frame visualiser"><i>1</i><span class="pin-tip"><b>X-Y-Z tool-frame visualiser</b><span>Replaced the gripper to cut the load on the last axis.</span></span></button><button class="pin tip-left" type="button" style="left:73%;top:43%" data-k="1" aria-label="Bench power supply"><i>2</i><span class="pin-tip"><b>Bench power supply</b><span>Powers the motors through the motor drivers.</span></span></button><button class="pin" type="button" style="left:42%;top:63%" data-k="2" aria-label="Crossed-roller bearing"><i>3</i><span class="pin-tip"><b>Crossed-roller bearing</b><span>The donated P5 bearing carries the base yaw axis.</span></span></button><button class="pin tip-right" type="button" style="left:16%;top:54%" data-k="3" aria-label="DM556 stepper drivers"><i>4</i><span class="pin-tip"><b>DM556 stepper drivers</b></span></button></div><figcaption><p class="st-look-cap">Test bench</p><ol class="st-legend"><li data-k="0"><i>1</i><div><b>X-Y-Z tool-frame visualiser</b><span>Replaced the gripper to cut the load on the last axis.</span></div></li><li data-k="1"><i>2</i><div><b>Bench power supply</b><span>Powers the motors through the motor drivers.</span></div></li><li data-k="2"><i>3</i><div><b>Crossed-roller bearing</b><span>The donated P5 bearing carries the base yaw axis.</span></div></li><li data-k="3"><i>4</i><div><b>DM556 stepper drivers</b></div></li></ol></figcaption></figure><figure class="st-look" data-reveal><div class="st-look-media"><img src="media/robot-arm/study/wiring-m.jpg" srcset="media/robot-arm/study/wiring-m.jpg 960w, media/robot-arm/study/wiring.jpg 1350w" sizes="(max-width: 900px) 100vw, 60vw" width="1350" height="1800" alt="Drive electronics" decoding="async" loading="lazy"><button class="pin tip-below" type="button" style="left:30%;top:18%" data-k="0" aria-label="DM556 motor drivers"><i>1</i><span class="pin-tip"><b>DM556 motor drivers</b></span></button><button class="pin tip-right" type="button" style="left:21%;top:43%" data-k="1" aria-label="8-pin WAGO"><i>2</i><span class="pin-tip"><b>8-pin WAGO</b><span>Wires the drivers in parallel.</span></span></button><button class="pin" type="button" style="left:28%;top:61%" data-k="2" aria-label="Arduino Uno"><i>3</i><span class="pin-tip"><b>Arduino Uno</b></span></button><button class="pin" type="button" style="left:61%;top:50%" data-k="3" aria-label="Breadboard"><i>4</i><span class="pin-tip"><b>Breadboard</b><span>Shares signal and ground in parallel to the Arduino.</span></span></button></div><figcaption><p class="st-look-cap">Drive electronics</p><ol class="st-legend"><li data-k="0"><i>1</i><div><b>DM556 motor drivers</b></div></li><li data-k="1"><i>2</i><div><b>8-pin WAGO</b><span>Wires the drivers in parallel.</span></div></li><li data-k="2"><i>3</i><div><b>Arduino Uno</b></div></li><li data-k="3"><i>4</i><div><b>Breadboard</b><span>Shares signal and ground in parallel to the Arduino.</span></div></li></ol></figcaption></figure></div></section><section class="st-sec" id="cad-and-parts"><div class="st-sec-head" data-reveal><span class="st-num">04</span><h2>CAD and parts</h2></div><div class="st-sec-body"><div class="st-figs"><figure class="st-fig" data-reveal><img src="media/robot-arm/study/arm-cad-m.jpg" srcset="media/robot-arm/study/arm-cad-m.jpg 960w, media/robot-arm/study/arm-cad.jpg 1800w" sizes="(max-width: 900px) 100vw, 45vw" width="1800" height="988" alt="The full assembly in Onshape, including the driver bank" decoding="async" loading="lazy"><figcaption>The full assembly in Onshape, including the driver bank</figcaption></figure><figure class="st-fig" data-reveal><img src="media/robot-arm/study/crossed-roller-bearing-m.jpg" srcset="media/robot-arm/study/crossed-roller-bearing-m.jpg 439w, media/robot-arm/study/crossed-roller-bearing.jpg 439w" sizes="(max-width: 900px) 100vw, 45vw" width="439" height="586" alt="One of the donated crossed-roller bearings" decoding="async" loading="lazy"><figcaption>One of the donated crossed-roller bearings</figcaption></figure></div></div></section><section class="st-sec" id="result"><div class="st-sec-head" data-reveal><span class="st-num">05</span><h2>Result</h2></div><div class="st-sec-body"><p class="st-result" data-reveal>An arm that moves smoothly, holds up under its own weight, and can be programmed to move to set positions.</p></div></section><section class="st-sec" id="problems"><div class="st-sec-head" data-reveal><span class="st-num">06</span><h2>What went wrong</h2></div><div class="st-sec-body"><ol class="st-probs"><li class="st-prob" data-reveal><div class="st-p"><span>Problem</span><p>Inverse kinematics for 5 DOF was too complex to tackle in one go.</p></div><div class="st-arrow" aria-hidden="true">→</div><div class="st-f"><span>Fix</span><p>I first wrote IK for a 3-DOF version without the last two axes. The extra two axes moved through preset, hard-coded positions.</p></div></li><li class="st-prob" data-reveal><div class="st-p"><span>Problem</span><p>The heavy motors and printed parts meant the arm could only just hold itself up.</p></div><div class="st-arrow" aria-hidden="true">→</div><div class="st-f"><span>Fix</span><p>I took the heavy gripper off the last axis and replaced it with an X-Y-Z tool-frame visualiser.</p></div></li></ol></div></section><section class="st-sec" id="improve"><div class="st-sec-head" data-reveal><span class="st-num">07</span><h2>What I&#x27;d do differently</h2></div><div class="st-sec-body"><ul class="st-improve"><li data-reveal>Replace the heavy stepper on the gripper with a small servo, and lighten the parts on the last two axes. That would leave torque headroom to carry a load.</li><li data-reveal>Finish the inverse kinematics with all five axes attached.</li></ul></div></section><section class="st-sec" id="more"><div class="st-sec-head" data-reveal><span class="st-num">08</span><h2>More</h2></div><div class="st-sec-body"><div class="st-cad" data-reveal><div class="st-cad-stage"><canvas id="st-cad" aria-label="Rotating CAD model of the 5-DOF Robot Arm" role="img"></canvas><span class="st-cad-read" id="st-cad-read">θ 000°</span><span class="st-cad-drag">drag to spin</span></div><div class="st-cad-copy"><h3>The CAD</h3><p>24 Onshape views stitched into a turntable. Drag it to spin the model.</p></div></div><div class="st-gallery-cta" data-reveal><div><h3>Full gallery</h3><p>10 photos and videos from the build, in order.</p></div><button class="btn btn-primary" type="button" data-gallery="robot-arm">Open the gallery</button></div></div></section>
+  </div>
+
+  <nav class="container st-nav" aria-label="More case studies"><a class="st-nav-link prev" href="projects/wind-estimating-drone/"><img src="media/wind-estimating-drone/card.jpg" alt="" loading="lazy"><span><small>← Previous</small><b>3D Printed Wind-Estimating Drone</b></span></a><a class="st-nav-link next" href="projects/turreted-shooter/"><img src="media/turreted-shooter/card.jpg" alt="" loading="lazy"><span><small>Next →</small><b>Turreted Shooter</b></span></a></nav>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> Sina Ghelichkhani</p>
+  <div class="footer-links">
+    <a href="https://github.com/27sinag" target="_blank" rel="noopener">GitHub</a>
+    <a href="./">Home</a>
+    <a href="projects/robot-arm/#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Project gallery -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-bar">
+    <div class="lb-heading">
+      <h2 id="lb-title"></h2>
+      <p id="lb-sub"></p>
+    </div>
+    <div class="lb-tools">
+      <span class="lb-counter"><b id="lb-current">1</b> / <span id="lb-total">1</span></span>
+      <button class="lb-close" id="lb-close" aria-label="Close gallery (Esc)">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="lb-body">
+    <button class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lb-stage" id="lb-stage"></div>
+    <button class="lb-arrow lb-next" id="lb-next" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="lb-foot">
+    <div class="lb-desc" id="lb-desc"></div>
+    <div class="lb-strip" id="lb-strip" role="tablist" aria-label="Gallery thumbnails"></div>
+  </div>
+</div>
+
+
+
+<script src="data/projects.js?v=0f30281d51"></script>
+<script src="assets/turntable.js?v=b08beef7c0"></script>
+<script src="assets/app.js?v=3a39654bfb"></script>
+<script src="assets/motion.js?v=93cabb5b3e"></script>
+<script src="assets/study.js?v=8f7f4901dc"></script>
+</body>
+</html>

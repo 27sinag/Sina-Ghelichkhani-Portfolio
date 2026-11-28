@@ -66,12 +66,17 @@
 
   /* ----------------------------------------------------------------- grid */
 
+  function studyUrl(project) { return 'projects/' + project.slug + '/'; }
+
   function buildCard(project) {
-    var card = el('button', 'card');
-    card.type = 'button';
+    // a project with a written case study links to its page; the rest open the gallery
+    var card = el(project.study ? 'a' : 'button', 'card' + (project.study ? ' has-study' : ''));
+    if (project.study) card.href = studyUrl(project); else card.type = 'button';
     card.id = project.slug;
     card.dataset.cat = project.cat;
-    card.setAttribute('aria-label', 'Open the ' + project.title + ' gallery');
+    card.setAttribute('aria-label', project.study
+      ? 'Read the ' + project.title + ' case study'
+      : 'Open the ' + project.title + ' gallery');
 
     var media = el('div', 'card-media' + (project.card.length > 1 ? ' is-split' : ''));
     project.card.forEach(function (src) {
@@ -95,8 +100,9 @@
       badges.appendChild(v);
     }
     if (project.cad) badges.appendChild(el('span', 'badge badge-cad', '360° CAD'));
+    if (project.study) badges.appendChild(el('span', 'badge badge-study', 'Case study'));
     media.appendChild(badges);
-    media.appendChild(el('span', 'card-open', 'View gallery →'));
+    media.appendChild(el('span', 'card-open', project.study ? 'Read the case study →' : 'View gallery →'));
     card.appendChild(media);
 
     var body  = el('div', 'card-body');
@@ -113,17 +119,17 @@
     }
     card.appendChild(body);
 
-    card.addEventListener('click', function () { openGallery(project.slug); });
+    if (!project.study) card.addEventListener('click', function () { openGallery(project.slug); });
     return card;
   }
 
-  PROJECTS.forEach(function (p) { grid.appendChild(buildCard(p)); });
+  if (grid) PROJECTS.forEach(function (p) { grid.appendChild(buildCard(p)); });
 
   /* -------------------------------------------------------------- filters */
 
   var activeCat = 'all';
 
-  CATEGORIES.forEach(function (cat) {
+  if (filters) CATEGORIES.forEach(function (cat) {
     var n = cat.id === 'all'
       ? PROJECTS.length
       : PROJECTS.filter(function (p) { return p.cat === cat.id; }).length;
@@ -169,13 +175,19 @@
       wrap.appendChild(el('h4', null, group.label));
       var list = flat ? wrap : el('div', 'index-group-items');
       group.items.forEach(function (p) {
-        var a = el('a', null, p.title + (p.subtitle ? ' · ' + p.subtitle : ''));
-        a.href = '#' + p.slug;
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          closeMenus();
-          openGallery(p.slug);
-        });
+        var a = el('a', null, p.title);
+        if (p.study) {
+          a.href = studyUrl(p);
+          a.appendChild(el('em', 'index-study', 'case study'));
+          a.addEventListener('click', closeMenus);
+        } else {
+          a.href = '#' + p.slug;
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeMenus();
+            openGallery(p.slug);
+          });
+        }
         list.appendChild(a);
       });
       if (!flat) wrap.appendChild(list);
@@ -257,7 +269,7 @@
 
     lbTitle.textContent = project.title;
     lbSub.textContent   = [project.subtitle, project.status].filter(Boolean).join(' · ');
-    lbDesc.textContent  = project.body;
+    fillDesc(project);
     lbTotal.textContent = slots.length;
 
     buildStrip();
@@ -269,9 +281,35 @@
     // push a history entry so Back / the phone's back gesture closes the gallery
     // rather than leaving the site
     if (!fromHistory && history.pushState) {
-      history.pushState({ gallery: slug }, '', '#' + slug);
+      history.pushState({ gallery: slug }, '', location.pathname + location.search + '#' + slug);
     }
   }
+
+  function fillDesc(project) {
+    lbDesc.textContent = '';
+    lbDesc.appendChild(el('span', null, project.body));
+    if (project.notes && project.notes.length) {
+      var dl = el('dl', 'lb-notes');
+      project.notes.forEach(function (n) {
+        var d = el('div');
+        d.appendChild(el('dt', null, n[0]));
+        d.appendChild(el('dd', null, n[1]));
+        dl.appendChild(d);
+      });
+      lbDesc.appendChild(dl);
+    }
+    if (project.study && !document.body.classList.contains('is-study')) {
+      var a = el('a', 'lb-study', 'Read the full case study →');
+      a.href = studyUrl(project);
+      lbDesc.appendChild(a);
+    }
+  }
+
+  // any element with data-gallery="<slug>" opens that gallery
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-gallery]');
+    if (t) { e.preventDefault(); openGallery(t.getAttribute('data-gallery')); }
+  });
 
   function closeGallery(fromHistory) {
     stopVideos();

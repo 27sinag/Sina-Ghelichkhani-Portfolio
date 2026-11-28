@@ -19,3 +19,8 @@ build/.cache.json
 CAD Pictures/
 /Portfolio-Website/
 /Portfolio-Website.zip
+research_notes/
+reports/
+
+# Case-study photos (many pulled from the PDF portfolio) - input to media/*/study/
+Case Study Pictures/

@@ -9,6 +9,8 @@ OUT  = os.path.join(ROOT, "media")
 DATA = os.path.join(ROOT, "data")
 sys.path.insert(0, os.path.join(ROOT, "build"))
 import projects as CFG
+import studies
+STUDIES = studies.S
 
 VIDEO_EXT = {".mov", ".mp4", ".m4v"}
 FULL_MAX, CARD_W, CARD_H, STRIP_W, STRIP_H = 1800, 1100, 825, 320, 240
@@ -36,7 +38,9 @@ if dupes:   print("  DUPLICATE refs :", dupes)
 if missing: print("  MISSING on disk:", missing)
 if unused:  print("  UNUSED on disk :", unused)
 if not (dupes or missing or unused): print("  ✓ every file accounted for")
-if AUDIT_ONLY: sys.exit(1 if (dupes or missing) else 0)
+bad_studies = [k for k in STUDIES if k not in {p["slug"] for p in CFG.P}]
+if bad_studies: print("  STUDY with no matching project:", bad_studies)
+if AUDIT_ONLY: sys.exit(1 if (dupes or missing or bad_studies) else 0)
 
 # --------------------------------------------------------------- helpers ----
 def load(path):
@@ -305,6 +309,8 @@ for p in CFG.P:
         "card": card, "slots": slots,
         "cad": build_cad(p) if p.get("cad") else None,
         "hero": bool(p.get("hero")),
+        "notes": p.get("notes", []),
+        "study": slug in STUDIES,
     })
     cad = out_projects[-1]["cad"]
     print(f"  {slug:24s} {len(slots)} slots" + (f"  + {cad['n']}-frame CAD spin" if cad else ""))
@@ -318,20 +324,30 @@ with open(os.path.join(DATA, "projects.js"), "w") as fh:
 shutil.rmtree(os.path.join(OUT, "_tmp"), ignore_errors=True)
 json.dump(NEW_CACHE, open(CACHE_PATH, "w"), indent=1)
 
-# Stamp a content hash onto every local CSS/JS link in index.html, so browsers
-# (and GitHub Pages' 10-minute cache) fetch the new file after each change.
+# Stamp a content hash onto every local CSS/JS link, so browsers (and GitHub
+# Pages' 10-minute cache) fetch the new file after each change.
+def bust_html(html):
+    def bust(m):
+        attr, path = m.group(1), m.group(2)
+        full = os.path.join(ROOT, path)
+        if not os.path.exists(full): return m.group(0)
+        v = hashlib.sha1(open(full, "rb").read()).hexdigest()[:10]
+        return f'{attr}="{path}?v={v}"'
+    return re.sub(r'(src|href)="((?:assets|data)/[^"?]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"', bust, html)
+
 index_path = os.path.join(ROOT, "index.html")
 html = open(index_path).read()
-def bust(m):
-    attr, path = m.group(1), m.group(2)
-    full = os.path.join(ROOT, path)
-    if not os.path.exists(full): return m.group(0)
-    v = hashlib.sha1(open(full, "rb").read()).hexdigest()[:10]
-    return f'{attr}="{path}?v={v}"'
-new_html = re.sub(r'(src|href)="((?:assets|data)/[^"?]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"', bust, html)
+new_html = bust_html(html)
 if new_html != html:
     open(index_path, "w").write(new_html)
     print("index.html: asset versions updated")
+
+# ------------------------------------------------------------ case studies ----
+import study_page
+pages = study_page.build_all(CFG.P, out_projects, STUDIES, ROOT, html, bust_html, stamp, CACHE, NEW_CACHE, stats)
+print(f"case-study pages: {pages}")
+json.dump(NEW_CACHE, open(CACHE_PATH, "w"), indent=1)
+
 with open(os.path.join(ROOT, "build", "manifest.txt"), "w") as fh:
     for a, b, c in manifest: fh.write(f"{a}\t->\tmedia/{b}\t({c})\n")
 

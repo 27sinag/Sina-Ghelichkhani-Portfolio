@@ -113,13 +113,19 @@
         copy.appendChild(dl);
       }
       var actions = el('div', 'sc-actions');
-      var open = el('button', 'btn btn-primary', 'Open the gallery');
+      if (p.study) {
+        var read = el('a', 'btn btn-primary', 'Read the case study →');
+        read.href = 'projects/' + p.slug + '/';
+        actions.appendChild(read);
+      }
+      var open = el('button', 'btn ' + (p.study ? 'btn-ghost' : 'btn-primary'), 'Open the gallery');
       open.type = 'button';
       open.addEventListener('click', function () { window.Portfolio && window.Portfolio.openGallery(p.slug); });
       var cadBtn = el('button', 'btn btn-ghost', 'Spin the CAD');
       cadBtn.type = 'button';
       cadBtn.addEventListener('click', function () { window.Portfolio && window.Portfolio.openGallery(p.slug, 'cad'); });
-      actions.appendChild(open); actions.appendChild(cadBtn);
+      actions.appendChild(open);
+      if (!p.study) actions.appendChild(cadBtn);
       copy.appendChild(actions);
 
       /* visual -------------------------------------------------------- */

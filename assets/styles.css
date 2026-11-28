@@ -540,9 +540,9 @@ a { color: inherit; }
   .lb-next { right: 8px; }
   .lb-desc {
     font-size: 13px; text-align: left;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
-    overflow: hidden;
+    max-height: 7.5em; overflow-y: auto; overscroll-behavior: contain;
   }
+  .lb-notes { grid-template-columns: 1fr; }
   .thumb { width: 74px; height: 52px; }
   .hero-stats { gap: 20px 32px; }
 }
@@ -832,3 +832,27 @@ main, .site-footer { position: relative; z-index: 1; }
   .hero h1 .word > span { transform: none; animation: none; }
   .scroll-cue span { animation: none; }
 }
+
+
+/* ==========================================================================
+   Case-study hooks on the home page
+   ========================================================================== */
+a.card { text-decoration: none; }
+.badge-study { border-color: transparent; background: var(--grad); color: #fff; }
+.index-panel a .index-study, .mobile-nav a .index-study {
+  margin-left: 8px; font-style: normal; font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: .04em; text-transform: uppercase; color: #aab6ff;
+}
+.lb-notes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 22px;
+  margin: 12px 0 0; text-align: left;
+}
+.lb-notes dt {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #aab6ff;
+}
+.lb-notes dd { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.lb-study {
+  display: inline-block; margin-top: 10px; font-weight: 600; font-size: 14px; color: #c7d0ff;
+  text-decoration: none; border-bottom: 1px solid rgba(199, 208, 255, .35);
+}
+.lb-study:hover { color: #fff; border-color: #fff; }

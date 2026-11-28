@@ -65,6 +65,25 @@ Tips for CAD screenshots:
 - If a white part shows see-through holes, add `cad_key="outer"` (only the
   white connected to the image border is removed).
 
+## Case studies
+
+Any project with an entry in `build/studies.py` gets its own page at
+`projects/<slug>/`. On the home page, its card and showcase link to that page
+instead of opening the gallery.
+
+1. Put the photos in `Case Study Pictures/<slug>/` (or reuse any file in
+   `ImagesFinal/`). Refer to them by name, without the extension.
+2. Write the entry in `build/studies.py`: role, stats, goal, decisions,
+   annotated photos ("look"), photo sections, result, problems and fixes, and
+   what you'd improve. Every field except `goal`, `hero` and `result` is optional.
+3. For pins on a photo, open `http://localhost:8777/projects/<slug>/?pins` and
+   click the photo. The page shows the `(x, y)` to paste into the pin.
+4. Run `python3 build/build.py`.
+
+Smaller projects can use `notes=[("Heading", "text"), ...]` in
+`build/projects.py` instead. The notes appear under the description in the
+gallery.
+
 ## Media naming rules
 
 `build/projects.py` lists files in display order, mirroring the convention used
