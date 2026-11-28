@@ -51,6 +51,7 @@ dict(
 dict(
     slug="robot-arm",
     cad="Robot Arm", cad_sweep=360, cad_key="outer",
+    hero=True,                     # the model that turns at the top of the page
     title="5-DOF Robot Arm",
     tagline="3D printed arm trained in Nvidia Isaac Lab",
     cat="robotics",

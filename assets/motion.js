@@ -29,6 +29,18 @@
 
   if (!REDUCED) root.classList.add('motion');
 
+  /* size and seat the turntable disc under the model the canvas just drew */
+  function placePlatter(host, tt) {
+    var b = tt.box;
+    if (!b || !b.W) return;
+    // the canvas may be larger than its frame, so measure against the frame
+    var hr = host.getBoundingClientRect(), cr = tt.canvas.getBoundingClientRect();
+    if (!hr.width || !hr.height) return;
+    var floorY = (cr.top - hr.top) + b.y + b.h * 0.965;
+    host.style.setProperty('--floor', (floorY / hr.height * 100).toFixed(2) + '%');
+    host.style.setProperty('--disc', Math.min(96, b.w * 0.82 / hr.width * 100).toFixed(2) + '%');
+  }
+
   var frameJobs = [];           // functions run once per animation frame
   var vh = window.innerHeight;
 
@@ -185,7 +197,8 @@
         it.tt.set(frame, mix, reveal);
         it.visual.style.setProperty('--mix', mix.toFixed(3));
         it.visual.style.setProperty('--built', built.toFixed(3));
-        it.visual.style.setProperty('--turn', (it.tt.angle()).toFixed(1) + 'deg');
+        it.visual.style.setProperty('--turn', it.tt.turn().toFixed(2) + 'deg');
+        if (!it.placed) { placePlatter(it.visual, it.tt); it.placed = true; }
         it.stage.style.setProperty('--q', q.toFixed(3));
         it.stage.style.setProperty('--enter', e.toFixed(3));
         it.angle.textContent = 'θ ' + ('00' + Math.round(it.tt.angle())).slice(-3) + '°';
@@ -203,7 +216,7 @@
     });
 
     window.addEventListener('resize', function () {
-      showcases.forEach(function (it) { it.tt.resize(); it.dirty = true; });
+      showcases.forEach(function (it) { it.tt.resize(); it.dirty = true; it.placed = false; });
     });
   })();
 
@@ -225,25 +238,20 @@
     });
     hero.addEventListener('pointerleave', function () { pointer.active = false; });
 
-    /* the model: line art, turning on its own, cycling through every build */
-    var tt = null, which = 0, phase = 'in', spun = 0, rv = 0, held = false;
-    function label() {
-      var p = FEATURED[which];
-      $('#hv-fig').textContent = 'FIG. ' + pad2(which + 1);
-      $('#hv-name').textContent = p.title;
-    }
-    if (FEATURED.length && window.Turntable && canvas) {
-      // spins slowly on its own; press and drag to turn it by hand. Once
-      // someone has grabbed a model it stays on that one instead of cycling.
-      tt = new window.Turntable(canvas, FEATURED[0].cad, { drag: true, pad: 0.06,
-        onGrab: function () { held = true; spun = -1e9; },
+    /* the model: one build (hero=True in build/projects.py, else the first
+       featured one) drawn as line art, turning slowly on its turntable */
+    var tt = null, rv = 0, held = false;
+    var HERO = FEATURED.filter(function (p) { return p.hero; })[0] || FEATURED[0];
+    if (HERO && window.Turntable && canvas) {
+      $('#hv-fig').textContent = 'FIG. ' + pad2(FEATURED.indexOf(HERO) + 1);
+      $('#hv-name').textContent = HERO.title;
+      tt = new window.Turntable(canvas, HERO.cad, { drag: true, pad: 0.01, blend: true,
+        onGrab: function () { held = true; },
         onRelease: function () { held = false; } });
       tt.load('l');
       tt.set(0, 0, REDUCED ? 1 : 0);
-      label();
-      window.addEventListener('resize', function () { tt.resize(); });
-      // warm the next model so the hand-over is instant
-      if (FEATURED[1]) setTimeout(function () { new Image().src = FEATURED[1].cad.dir + '/l00.webp'; }, 2500);
+      placePlatter(visual, tt);
+      window.addEventListener('resize', function () { tt.resize(); placePlatter(visual, tt); });
     }
 
     /* the backdrop: a field of drafting dots that ripples and follows the pointer */
@@ -294,25 +302,12 @@
 
       if (!tt) return;
       var cad = tt.cad;
-      var speed = (cad.sweep >= 360 ? cad.n : cad.n - 1) / 16000;   // one sweep every ~16 s
-      if (!held) { tt.frame += dt * speed; spun += dt * speed; }
-      var reveal = rv;
-      if (phase === 'in')  { reveal = Math.min(1, reveal + dt / 1500); if (reveal >= 1) phase = 'hold'; }
-      if (phase === 'hold' && FEATURED.length > 1 && spun > (cad.sweep >= 360 ? cad.n : (cad.n - 1) * 2)) { phase = 'out'; }
-      if (phase === 'out') {
-        reveal = Math.max(0, reveal - dt / 700);
-        if (reveal <= 0) {
-          which = (which + 1) % FEATURED.length;
-          tt.setCad(FEATURED[which].cad); tt.load('l');
-          tt.frame = 0; tt.offset = 0; spun = 0; phase = 'in'; label();
-          var nxt = FEATURED[(which + 1) % FEATURED.length];
-          new Image().src = nxt.cad.dir + '/l00.webp';
-        }
-      }
-      tt.set(tt.frame, 0, ease(reveal) || 0.0001);
-      rv = reveal;
+      var speed = (cad.sweep >= 360 ? cad.n : cad.n - 1) / 18000;   // one turn every ~18 s
+      if (!held) tt.frame += dt * speed;
+      rv = Math.min(1, rv + dt / 1500);                // draw itself in once, on load
+      tt.set(tt.frame, 0, ease(rv) || 0.0001);
       $('#hv-angle').textContent = 'θ ' + ('00' + Math.round(tt.angle())).slice(-3) + '°';
-      visual.style.setProperty('--turn', tt.angle().toFixed(1) + 'deg');
+      visual.style.setProperty('--turn', tt.turn().toFixed(2) + 'deg');
     });
   })();
 

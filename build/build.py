@@ -304,6 +304,7 @@ for p in CFG.P:
         "tags": p.get("tags", []), "specs": p.get("specs", []), "body": p["body"],
         "card": card, "slots": slots,
         "cad": build_cad(p) if p.get("cad") else None,
+        "hero": bool(p.get("hero")),
     })
     cad = out_projects[-1]["cad"]
     print(f"  {slug:24s} {len(slots)} slots" + (f"  + {cad['n']}-frame CAD spin" if cad else ""))
@@ -316,6 +317,21 @@ with open(os.path.join(DATA, "projects.js"), "w") as fh:
 
 shutil.rmtree(os.path.join(OUT, "_tmp"), ignore_errors=True)
 json.dump(NEW_CACHE, open(CACHE_PATH, "w"), indent=1)
+
+# Stamp a content hash onto every local CSS/JS link in index.html, so browsers
+# (and GitHub Pages' 10-minute cache) fetch the new file after each change.
+index_path = os.path.join(ROOT, "index.html")
+html = open(index_path).read()
+def bust(m):
+    attr, path = m.group(1), m.group(2)
+    full = os.path.join(ROOT, path)
+    if not os.path.exists(full): return m.group(0)
+    v = hashlib.sha1(open(full, "rb").read()).hexdigest()[:10]
+    return f'{attr}="{path}?v={v}"'
+new_html = re.sub(r'(src|href)="((?:assets|data)/[^"?]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"', bust, html)
+if new_html != html:
+    open(index_path, "w").write(new_html)
+    print("index.html: asset versions updated")
 with open(os.path.join(ROOT, "build", "manifest.txt"), "w") as fh:
     for a, b, c in manifest: fh.write(f"{a}\t->\tmedia/{b}\t({c})\n")
 

@@ -47,11 +47,34 @@
     return x < n ? x : period - x;
   };
 
-  P.angle = function () {
-    var n = this.cad.n, f = this.frame + this.offset;
-    var steps = this.cad.sweep >= 360 ? n : n - 1;
-    return (((f / steps) * this.cad.sweep) % 360 + 360) % 360;
+  /* where the frame sequence is, as a pair of neighbouring frames and how far
+     the picture has dissolved from the first to the second */
+  P.blend = function () {
+    var cad = this.cad, n = cad.n, f = this.frame + this.offset, base, t, i0, i1;
+    if (cad.sweep >= 360) {
+      base = Math.floor(f); t = f - base;
+      i0 = ((base % n) + n) % n; i1 = (i0 + 1) % n;
+    } else {
+      var period = 2 * (n - 1), x = ((f % period) + period) % period;
+      var pos = x <= n - 1 ? x : period - x;
+      base = Math.floor(pos); t = pos - base;
+      i0 = base; i1 = Math.min(base + 1, n - 1);
+    }
+    // hold each view, then dissolve into the next over the last part of the step
+    var a = this.opts.blend ? Math.max(0, Math.min(1, (t - 0.55) / 0.45)) : (t >= 0.5 ? 1 : 0);
+    a = a * a * (3 - 2 * a);
+    return { base: base, i0: i0, i1: i1, a: a };
   };
+
+  /* the angle the model is showing. Unwrapped for full turns (it keeps counting
+     past 360) so anything that follows it never spins back the long way. */
+  P.turn = function () {
+    var cad = this.cad, b = this.blend();
+    if (cad.sweep >= 360) return (b.base + b.a) * 360 / cad.n;
+    return (b.base + b.a) / (cad.n - 1) * cad.sweep;
+  };
+
+  P.angle = function () { return ((this.turn() % 360) + 360) % 360; };
 
   P.resize = function () {
     var r = this.canvas.getBoundingClientRect();
@@ -71,7 +94,7 @@
     // tiny steps are skipped to save redraws, but the end stops must always land
     if (mix != null && mix !== this.mix && (Math.abs(mix - this.mix) > 0.002 || mix === 0 || mix === 1)) { this.mix = mix; changed = true; }
     if (reveal != null && reveal !== this.reveal && (Math.abs(reveal - this.reveal) > 0.002 || reveal === 0 || reveal === 1)) { this.reveal = reveal; changed = true; }
-    if (changed || (this.cad && this.index(this.frame + this.offset) !== i0)) this.draw();
+    if (changed || this.opts.blend || (this.cad && this.index(this.frame + this.offset) !== i0)) this.draw();
   };
 
   function ready(img) { return img && img.complete && img.naturalWidth > 0; }
@@ -92,21 +115,29 @@
     var pad = this.opts.pad == null ? 0.04 : this.opts.pad;
     var s = Math.min(W * (1 - 2 * pad) / cad.w, H * (1 - 2 * pad) / cad.h);
     var w = cad.w * s, h = cad.h * s, x = (W - w) / 2, y = (H - h) / 2;
-    var i = this.index(this.frame + this.offset);
-    var L = this.imgs.l[i], C = this.imgs.c[i];
+    this.box = { x: x / this.dpr, y: y / this.dpr, w: w / this.dpr, h: h / this.dpr,
+                 W: W / this.dpr, H: H / this.dpr };
+    var b = this.opts.blend ? this.blend() : { i0: this.index(this.frame + this.offset), i1: 0, a: 0 };
     var revealY = y + h * (1 - this.reveal);
     var fillY = Math.max(y + h * (1 - this.mix), revealY);
+    var imgs = this.imgs;
 
-    if (ready(L) && this.reveal > 0 && fillY > revealY) {
+    function layer(kind) {
+      var A = imgs[kind][b.i0], B = imgs[kind][b.i1];
+      if (b.a < 1 && ready(A)) { ctx.globalAlpha = 1 - b.a; ctx.drawImage(A, x, y, w, h); }
+      if (b.a > 0 && ready(B)) { ctx.globalAlpha = b.a; ctx.drawImage(B, x, y, w, h); }
+      ctx.globalAlpha = 1;
+    }
+    if (this.reveal > 0 && fillY > revealY) {
       ctx.save();
       ctx.beginPath(); ctx.rect(0, revealY, W, fillY - revealY); ctx.clip();
-      ctx.drawImage(L, x, y, w, h);
+      layer('l');
       ctx.restore();
     }
-    if (ready(C) && this.mix > 0) {
+    if (this.mix > 0) {
       ctx.save();
       ctx.beginPath(); ctx.rect(0, fillY, W, H - fillY); ctx.clip();
-      ctx.drawImage(C, x, y, w, h);
+      layer('c');
       ctx.restore();
     }
     if (this.reveal > 0.004 && this.reveal < 0.996) this._scan(revealY, W, 1);
@@ -115,6 +146,7 @@
 
   P._bindDrag = function () {
     var self = this, c = this.canvas, startX = 0, startOff = 0, down = false;
+    this.dragging = function () { return down; };
     c.style.touchAction = 'pan-y';
     c.style.cursor = 'grab';
     c.addEventListener('pointerdown', function (e) {

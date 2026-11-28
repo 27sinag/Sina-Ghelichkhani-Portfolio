@@ -611,18 +611,34 @@ main, .site-footer { position: relative; z-index: 1; }
 /* hero model */
 .hero-visual { position: relative; aspect-ratio: 1 / 0.92; min-width: 0; }
 .hero-visual canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+  position: absolute; top: 0; left: -9%; width: 118%; height: 100%; z-index: 1;
   filter: drop-shadow(0 0 14px rgba(102, 126, 234, 0.55));
 }
+/* the turntable: a real disc lying on the floor under the model, tilted into
+   perspective and rotated by the same angle the CAD frames are showing */
+.hero-visual, .sc-visual { perspective: 1600px; perspective-origin: 50% 30%; }
 .hv-platter, .sc-platter {
-  position: absolute; left: 12%; right: 12%; bottom: 3%; height: 20%;
-  border-radius: 50%; pointer-events: none;
+  position: absolute; left: 50%; top: var(--floor, 88%);
+  width: var(--disc, 70%); aspect-ratio: 1; pointer-events: none;
+  transform: translate(-50%, -50%) rotateX(76deg) rotateZ(var(--turn, 0deg));
+}
+.hv-platter::before, .sc-platter::before {        /* degree ticks + rim */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid rgba(129, 140, 248, 0.45);
+  background:
+    repeating-conic-gradient(rgba(150, 165, 255, 0.55) 0deg 0.8deg, transparent 0.8deg 10deg),
+    repeating-conic-gradient(rgba(150, 165, 255, 0.9) 0deg 1.2deg, transparent 1.2deg 90deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 84%, #000 85%, #000 97%, transparent 98%);
+          mask-image: radial-gradient(closest-side, transparent 84%, #000 85%, #000 97%, transparent 98%);
+}
+.hv-platter::after, .sc-platter::after {          /* inner disc, crosshair and a heading mark */
+  content: ""; position: absolute; inset: 14%; border-radius: 50%;
   border: 1px dashed rgba(129, 140, 248, 0.35);
   background:
-    repeating-conic-gradient(from var(--turn, 0deg), rgba(129,140,248,0.22) 0deg 1.2deg, transparent 1.2deg 15deg),
-    radial-gradient(closest-side, rgba(102,126,234,0.20), transparent 78%);
-  -webkit-mask-image: radial-gradient(closest-side, transparent 58%, #000 60%, #000 97%, transparent 100%), radial-gradient(closest-side, #000 40%, transparent 58%);
-          mask-image: radial-gradient(closest-side, transparent 58%, #000 60%, #000 97%, transparent 100%), radial-gradient(closest-side, #000 40%, transparent 58%);
+    linear-gradient(90deg, transparent calc(50% - 0.6px), rgba(129,140,248,0.35) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+    linear-gradient(0deg, transparent calc(50% - 0.6px), rgba(129,140,248,0.35) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+    radial-gradient(circle at 50% 3%, #c7d0ff 0 2.2%, transparent 2.6%),
+    radial-gradient(closest-side, rgba(102, 126, 234, 0.24), rgba(102, 126, 234, 0.06) 70%, transparent);
 }
 .hv-corner { position: absolute; width: 22px; height: 22px; border: 1.5px solid rgba(129, 140, 248, 0.55); }
 .hv-corner.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
@@ -708,7 +724,13 @@ main, .site-footer { position: relative; z-index: 1; }
   transform: translateX(calc(var(--built, 0) * var(--shift, -21%))) scale(calc(1 - var(--built, 0) * 0.3));
   filter: drop-shadow(0 0 calc(12px * (1 - var(--mix, 0))) rgba(102, 126, 234, 0.6)) drop-shadow(0 22px 30px rgba(0, 0, 0, calc(var(--mix, 0) * 0.5)));
 }
-.sc-platter { left: 16%; right: 16%; bottom: 1%; height: 16%; transform: translateX(calc(var(--built, 0) * var(--shift, -21%))); opacity: calc(1 - var(--built, 0) * 0.6); }
+.sc-platter {
+  /* follow the model as it shrinks aside for the photo */
+  left: calc(50% + var(--built, 0) * var(--shift, -21%));
+  top: calc(50% + (var(--floor, 88%) - 50%) * (1 - var(--built, 0) * 0.3));
+  width: calc(var(--disc, 70%) * (1 - var(--built, 0) * 0.3));
+  opacity: calc(1 - var(--built, 0) * 0.5);
+}
 .sc-readout { top: 6px; }
 .sc-readout span:last-child { color: var(--a1); }
 .sc-drag {
