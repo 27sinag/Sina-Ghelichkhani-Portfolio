@@ -226,15 +226,18 @@
     hero.addEventListener('pointerleave', function () { pointer.active = false; });
 
     /* the model: line art, turning on its own, cycling through every build */
-    var tt = null, which = 0, phase = 'in', spun = 0, rv = 0;
+    var tt = null, which = 0, phase = 'in', spun = 0, rv = 0, held = false;
     function label() {
       var p = FEATURED[which];
       $('#hv-fig').textContent = 'FIG. ' + pad2(which + 1);
       $('#hv-name').textContent = p.title;
     }
     if (FEATURED.length && window.Turntable && canvas) {
+      // spins slowly on its own; press and drag to turn it by hand. Once
+      // someone has grabbed a model it stays on that one instead of cycling.
       tt = new window.Turntable(canvas, FEATURED[0].cad, { drag: true, pad: 0.06,
-        onGrab: function () { spun = -1e9; } });   // once grabbed, stay on this model
+        onGrab: function () { held = true; spun = -1e9; },
+        onRelease: function () { held = false; } });
       tt.load('l');
       tt.set(0, 0, REDUCED ? 1 : 0);
       label();
@@ -290,10 +293,9 @@
       }
 
       if (!tt) return;
-      var cad = tt.cad, speed = 0.0052;                // frames per millisecond
-      tt.frame += dt * speed; spun += dt * speed;
-      var lean = pointer.active ? (pointer.x - 0.5) * -3 : 0;
-      tt.offsetLean = (tt.offsetLean || 0) + (lean - (tt.offsetLean || 0)) * 0.06;
+      var cad = tt.cad;
+      var speed = (cad.sweep >= 360 ? cad.n : cad.n - 1) / 16000;   // one sweep every ~16 s
+      if (!held) { tt.frame += dt * speed; spun += dt * speed; }
       var reveal = rv;
       if (phase === 'in')  { reveal = Math.min(1, reveal + dt / 1500); if (reveal >= 1) phase = 'hold'; }
       if (phase === 'hold' && FEATURED.length > 1 && spun > (cad.sweep >= 360 ? cad.n : (cad.n - 1) * 2)) { phase = 'out'; }
@@ -307,7 +309,7 @@
           new Image().src = nxt.cad.dir + '/l00.webp';
         }
       }
-      tt.set(tt.frame + tt.offsetLean, 0, ease(reveal) || 0.0001);
+      tt.set(tt.frame, 0, ease(reveal) || 0.0001);
       rv = reveal;
       $('#hv-angle').textContent = 'θ ' + ('00' + Math.round(tt.angle())).slice(-3) + '°';
       visual.style.setProperty('--turn', tt.angle().toFixed(1) + 'deg');

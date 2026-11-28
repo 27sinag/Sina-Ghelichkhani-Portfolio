@@ -130,7 +130,11 @@
       if (self.index(self.frame + self.offset) !== before) self.draw();
       if (self.opts.onSpin) self.opts.onSpin();
     });
-    function up() { down = false; c.style.cursor = 'grab'; }
+    function up() {
+      if (!down) return;
+      down = false; c.style.cursor = 'grab';
+      if (self.opts.onRelease) self.opts.onRelease();
+    }
     c.addEventListener('pointerup', up);
     c.addEventListener('pointercancel', up);
   };

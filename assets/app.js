@@ -189,7 +189,7 @@
 
   var menuToggle = $('#menu-toggle');
   var mobileNav  = $('#site-nav-mobile');
-  [['Featured', '#featured'], ['Projects', '#work'], ['About', '#about'], ['GitHub', 'https://github.com/sinaghelichkhani']].forEach(function (item) {
+  [['Featured', '#featured'], ['Projects', '#work'], ['About', '#about'], ['GitHub', 'https://github.com/27sinag']].forEach(function (item) {
     var a = el('a', null, item[0]);
     a.href = item[1];
     if (item[1].charAt(0) !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
